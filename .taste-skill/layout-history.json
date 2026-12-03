@@ -2,6 +2,9 @@
  "heroes": [
   "film",
   "photo",
-  "split"
+  "split",
+  "split",
+  "film",
+  "photo"
  ]
 }

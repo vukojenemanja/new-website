@@ -955,7 +955,6 @@ nav.scrolled {
 .faq-list { display: flex; flex-direction: column; }
 .faq-item {
   border-bottom: 1px solid rgba(61,46,30,0.12);
-  padding: 28px 0;
 }
 .faq-item:first-of-type { border-top: 1px solid rgba(61,46,30,0.12); }
 .faq-q {
@@ -963,12 +962,38 @@ nav.scrolled {
   font-size: 20px;
   font-weight: 400;
   color: var(--bark);
-  margin-bottom: 12px;
+  margin: 0;
+  padding: 28px 36px 28px 0;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+.faq-q::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--clay);
+  transition: transform 0.3s ease;
+}
+.faq-item.open .faq-q::after {
+  transform: translateY(-50%) rotate(45deg);
 }
 .faq-a {
   font-size: 14px;
   line-height: 1.8;
   color: var(--stone);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+  padding-bottom: 0;
+}
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding-bottom: 24px;
 }
 
 /* ── CTA FOOTER ── */
@@ -1779,5 +1804,15 @@ reveals.forEach(el => observer.observe(el));
 })();
 </script>
 <script src="../cookie-banner.js"></script>
+<script>
+document.querySelectorAll('.faq-q').forEach(function(q) {
+  q.addEventListener('click', function() {
+    var item = this.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(el) { el.classList.remove('open'); });
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
 </body>
 </html>

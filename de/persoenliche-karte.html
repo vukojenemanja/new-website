@@ -214,10 +214,13 @@ nav.scrolled { background: rgba(26,18,8,0.95); padding: 14px 60px; border-bottom
 .faq-inner { max-width: 800px; margin: 0 auto; }
 .faq h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 48px); font-weight: 300; color: var(--bark); margin-bottom: 56px; }
 .faq-list { display: flex; flex-direction: column; }
-.faq-item { border-bottom: 1px solid rgba(61,46,30,0.12); padding: 28px 0; }
+.faq-item { border-bottom: 1px solid rgba(61,46,30,0.12); }
 .faq-item:first-of-type { border-top: 1px solid rgba(61,46,30,0.12); }
-.faq-q { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--bark); margin-bottom: 12px; }
-.faq-a { font-size: 14px; line-height: 1.8; color: var(--stone); }
+.faq-q { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--bark); margin: 0; padding: 28px 36px 28px 0; cursor: pointer; position: relative; user-select: none; }
+.faq-q::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 300; color: var(--clay); transition: transform 0.3s ease; }
+.faq-item.open .faq-q::after { transform: translateY(-50%) rotate(45deg); }
+.faq-a { font-size: 14px; line-height: 1.8; color: var(--stone); max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding-bottom: 0; }
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 24px; }
 
 .cta-section { background: var(--deep); padding: 120px 60px; text-align: center; }
 .cta-label { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--clay); margin-bottom: 32px; }
@@ -445,8 +448,8 @@ footer { background: var(--deep); padding: 60px 60px 0; border-top: 1px solid rg
       <div class="how-step reveal">
         <div class="how-step-num">3</div>
         <div class="how-step-body">
-          <h4>Nimm dir eine halbe Stunde fur dich</h4>
-          <p>Koch dir einen Tee und lies langsam. Manche Sätze erkennen dich sofort; andere öffnen sich erst ein paar Tage später.</p>
+          <h4>Nimm dir Zeit nur für dich</h4>
+          <p>Koch dir einen Tee oder Kaffee und lies langsam. Das ist deine Zeit, um dich selbst besser kennenzulernen.</p>
         </div>
       </div>
     </div>
@@ -620,5 +623,15 @@ reveals.forEach(el => observer.observe(el));
 </div>
 <script src="popup.js"></script>
 <script src="../cookie-banner.js"></script>
+<script>
+document.querySelectorAll('.faq-q').forEach(function(q) {
+  q.addEventListener('click', function() {
+    var item = this.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(el) { el.classList.remove('open'); });
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
 </body>
 </html>

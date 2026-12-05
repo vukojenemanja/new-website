@@ -215,6 +215,23 @@ body { font-family: 'DM Sans', sans-serif; background: var(--fog); color: var(--
   color: rgba(138,128,112,0.6); transition: all 0.2s;
 }
 .end-day-btn:hover { border-color: #c0392b; color: #c0392b; }
+.reset-counts-btn {
+  display: block; width: 100%; margin-top: 8px;
+  padding: 10px; border: 1px solid rgba(61,46,30,0.08);
+  background: transparent; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(138,128,112,0.4); transition: all 0.2s;
+}
+.reset-counts-btn:hover { border-color: var(--clay); color: var(--clay); }
+.unmute-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; border-radius: 10px; padding: 0 5px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0;
+  margin-left: 8px; flex-shrink: 0; transition: background 0.2s;
+}
+.unmute-count.has-count { background: var(--clay); color: var(--bark); }
+.unmute-count.zero { background: rgba(61,46,30,0.08); color: var(--stone); }
 
 /* ─── MOBILE ─── */
 @media (max-width: 800px) {
@@ -286,6 +303,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--fog); color: var(--
       </div>
 
       <button class="end-day-btn" id="end-day-btn">End of day - clear all data</button>
+      <button class="reset-counts-btn" id="reset-counts-btn">Reset feedback counts</button>
     </div>
 
   </div>
@@ -351,6 +369,23 @@ async function tryUnlock() {
   }
 }
 
+// ─── Unmute counter (localStorage) ───────────────────
+const COUNTS_KEY = 'nv_unmute_counts';
+let unmuteCounts = {};
+try { unmuteCounts = JSON.parse(localStorage.getItem(COUNTS_KEY) || '{}'); } catch(e) {}
+
+function saveUnmuteCounts() {
+  try { localStorage.setItem(COUNTS_KEY, JSON.stringify(unmuteCounts)); } catch(e) {}
+}
+function incrementCount(name) {
+  unmuteCounts[name] = (unmuteCounts[name] || 0) + 1;
+  saveUnmuteCounts();
+}
+function clearCounts() {
+  unmuteCounts = {};
+  saveUnmuteCounts();
+}
+
 // ─── App state ────────────────────────────────────────
 let db, sessionRef, studentsRef;
 let currentSongIndex = -1;
@@ -392,6 +427,9 @@ function initApp() {
   document.getElementById('stop-btn').addEventListener('click', stopSession);
   document.getElementById('repeat-btn').addEventListener('click', toggleRepeat);
   document.getElementById('end-day-btn').addEventListener('click', endOfDay);
+  document.getElementById('reset-counts-btn').addEventListener('click', () => {
+    if (confirm('Reset all feedback counts to zero?')) { clearCounts(); renderStudents(); }
+  });
 
   const slider = document.getElementById('progress-slider');
   teacherAudio.addEventListener('timeupdate', updateProgress);
@@ -421,6 +459,7 @@ async function endOfDay() {
   pausedAtPosition = 0; playStartedAt = 0;
   teacherAudio.pause(); teacherAudio.src = '';
   sessionStatus = 'waiting';
+  clearCounts();
   updateUI(); updateProgress();
   try {
     await remove(ref(db, 'live-class/session'));
@@ -705,10 +744,14 @@ function renderStudents() {
     else if (iceState === 'connected' || iceState === 'completed') voiceBadge = '<span class="voice-state connected">🎙 live</span>';
     else if (iceState === 'failed' || iceState === 'disconnected') voiceBadge = `<span class="voice-state failed">${iceState}</span>`;
     const handBadge = hasHand ? '<span class="hand-badge" title="Hand raised">✋</span>' : '';
+    const name = student.name || 'Student';
+    const count = unmuteCounts[name] || 0;
+    const countBadge = `<span class="unmute-count ${count > 0 ? 'has-count' : 'zero'}" title="Feedback count">${count}</span>`;
     card.innerHTML = `
       <div class="student-name-row">
         <div class="student-dot"></div>
-        <div class="student-name">${escHtml(student.name || 'Student')}</div>
+        <div class="student-name">${escHtml(name)}</div>
+        ${countBadge}
         ${handBadge}
         ${voiceBadge}
       </div>
@@ -725,6 +768,9 @@ function toggleMute(studentId, currentlyMuted) {
     endVoiceWith(studentId);
     set(ref(db, 'live-class/students/' + studentId + '/muted'), false);
     set(ref(db, 'live-class/students/' + studentId + '/handRaised'), false);
+    const name = studentsCache[studentId]?.name || 'Student';
+    incrementCount(name);
+    renderStudents();
   } else {
     set(ref(db, 'live-class/students/' + studentId + '/muted'), true);
     startVoiceWith(studentId);

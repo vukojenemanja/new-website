@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prekidanje energetskih veza - Sesija isceljenja | Nemanja Vukoje</title>
+<meta name="description" content="Sesija prekidanja energetskih veza i vraćanja fragmenta duše. Online, 30 minuta. Prekini što troši. Vrati energiju sebi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --clay: #C4A882;
+  --sand: #E8DDD0;
+  --bark: #3D2E1E;
+  --fog: #F5F1EC;
+  --stone: #8A8070;
+  --deep: #1E1712;
+  --accent: #9B6B3A;
+  --warm: #D4B896;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--fog);
+  color: var(--bark);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10,8,5,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(196,168,130,0.12);
+  transition: background 0.4s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(26,18,8,0.95);
+  padding: 14px 60px;
+  border-bottom: 1px solid rgba(196,168,130,0.2);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--fog);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: color 0.4s;
+}
+nav.scrolled .nav-logo { color: var(--bark); }
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,241,236,0.8);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+nav.scrolled .nav-links a { color: var(--stone); }
+.nav-links a:hover { color: var(--clay); }
+.nav-links span { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,241,236,0.8); cursor: default; transition: color 0.3s; }
+.nav-links span:hover { color: var(--clay); }
+.nav-dropdown { position: relative; }
+.dropdown-menu { display: none; position: absolute; top: calc(100% + 16px); left: 50%; transform: translateX(-50%); background: var(--deep); border: 1px solid rgba(196,168,130,0.15); min-width: 220px; list-style: none; z-index: 200; }
+.nav-dropdown:hover .dropdown-menu { display: block; }
+.nav-dropdown > span::after { content: ''; display: block; position: absolute; height: 16px; width: 100%; left: 0; bottom: -16px; }
+.dropdown-menu li a { display: block; padding: 14px 20px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,241,236,0.7); text-decoration: none; transition: background 0.2s, color 0.2s; border: none; }
+.dropdown-menu li a:hover { background: var(--sand); color: var(--accent) !important; }
+.nav-cta {
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  color: var(--clay) !important;
+  border: 1px solid rgba(196,168,130,0.5);
+  padding: 8px 20px;
+  border-radius: 1px;
+  text-decoration: none;
+  transition: all 0.3s !important;
+}
+.nav-cta:hover { background: var(--clay) !important; color: var(--deep) !important; }
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-hamburger span {
+  width: 22px; height: 1px;
+  background: var(--fog);
+  transition: all 0.3s;
+  display: block;
+}
+nav.scrolled .nav-hamburger span { background: var(--bark); }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.nav-mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--fog);
+  z-index: 99;
+  flex-direction: column;
+  padding: 100px 40px 40px;
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu a {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bark);
+  text-decoration: none;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(196,168,130,0.15);
+  transition: color 0.3s;
+}
+.nav-mobile-menu a:first-child { border-top: 1px solid rgba(196,168,130,0.08); }
+.nav-mobile-menu a:hover { color: var(--clay); }
+.nav-mobile-menu a.mobile-cta { color: var(--clay); }
+.nav-mobile-close {
+  position: absolute;
+  top: 24px; right: 24px;
+  background: none; border: none;
+  font-size: 28px;
+  color: var(--bark);
+  cursor: pointer;
+  line-height: 1;
+}
+@media (max-width: 900px) {
+  nav { padding: 18px 24px; }
+  nav.scrolled { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 40px 100px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(196,168,130,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; max-width: 740px; }
+.hero-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.2s both;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 300;
+  color: var(--sand);
+  line-height: 1.1;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.4s both;
+}
+.hero h1 em { font-style: italic; color: var(--clay); }
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.85;
+  color: rgba(232,221,208,0.55);
+  max-width: 560px;
+  margin: 0 auto 52px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.6s both;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s both;
+}
+.btn-primary {
+  display: inline-block;
+  padding: 18px 44px;
+  background: var(--clay);
+  color: var(--deep);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-primary:hover { background: var(--warm); }
+.btn-ghost {
+  display: inline-block;
+  padding: 18px 44px;
+  border: 1px solid rgba(196,168,130,0.35);
+  color: var(--clay);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.btn-ghost:hover { border-color: var(--clay); background: rgba(196,168,130,0.06); }
+
+/* RECOGNITION */
+.recognition {
+  background: var(--fog);
+  padding: 120px 60px;
+}
+.recognition-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+.section-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 32px;
+}
+.recognition h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: var(--bark);
+}
+.recognition h2 em { font-style: italic; color: var(--accent); }
+.recognition-intro {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--stone);
+  max-width: 640px;
+  margin: 0 auto 64px;
+}
+.recognition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  text-align: left;
+}
+.recognition-item {
+  background: var(--sand);
+  padding: 36px 32px;
+  border-top: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.recognition-item:hover { border-color: var(--clay); }
+.recognition-item p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--stone);
+}
+.recognition-item p strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--bark);
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+/* WHAT IS */
+.what-is {
+  background: var(--bark);
+  padding: 120px 60px;
+}
+.what-is-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.what-is h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 300;
+  color: var(--sand);
+  line-height: 1.15;
+  margin-bottom: 32px;
+}
+.what-is h2 em { font-style: italic; color: var(--clay); }
+.what-is p {
+  font-size: 15px;
+  line-height: 1.95;
+  color: rgba(232,221,208,0.6);
+  margin-bottom: 20px;
+}
+
+/* Soul fragment visual */
+.soul-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 340px;
+}
+.soul-ring-outer {
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,168,130,0.06);
+}
+.soul-ring-mid {
+  position: absolute;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,168,130,0.1);
+}
+.soul-core {
+  position: relative;
+  z-index: 10;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: rgba(196,168,130,0.12);
+  border: 1px solid rgba(196,168,130,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.soul-core span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--clay);
+  letter-spacing: 1px;
+}
+.soul-fragment {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(196,168,130,0.35);
+  border: 1px solid rgba(196,168,130,0.5);
+  animation: sfPulse 3.5s ease-in-out infinite;
+}
+.sf1 { width: 10px; height: 10px; top: 22px; left: 50%; margin-left: -5px; animation-delay: 0s; }
+.sf2 { width: 7px; height: 7px; top: 55px; right: 58px; animation-delay: 0.6s; }
+.sf3 { width: 12px; height: 12px; bottom: 58px; right: 65px; animation-delay: 1.2s; }
+.sf4 { width: 8px; height: 8px; bottom: 42px; left: 68px; animation-delay: 1.8s; }
+.sf5 { width: 9px; height: 9px; top: 72px; left: 38px; animation-delay: 2.4s; }
+.sf6 { width: 6px; height: 6px; bottom: 95px; left: 18px; animation-delay: 3s; }
+@keyframes sfPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.4); }
+}
+
+/* HOW IT WORKS */
+.how {
+  background: var(--fog);
+  padding: 120px 60px;
+}
+.how-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.how h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--bark);
+}
+.how h2 em { font-style: italic; color: var(--accent); }
+.how-intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--stone);
+  max-width: 560px;
+  margin-bottom: 64px;
+}
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 60px;
+}
+.how-step {
+  background: var(--sand);
+  padding: 36px 28px;
+  border-top: 2px solid rgba(196,168,130,0.2);
+  transition: border-color 0.3s;
+}
+.how-step:hover { border-color: var(--clay); }
+.how-step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--clay);
+  opacity: 0.25;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.how-step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--bark);
+  margin-bottom: 10px;
+}
+.how-step p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--stone);
+}
+.how-details {
+  background: var(--sand);
+  padding: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.how-detail-item { text-align: center; }
+.how-detail-icon {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--clay);
+  margin-bottom: 10px;
+}
+.how-detail-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 6px;
+}
+.how-detail-value {
+  font-size: 14px;
+  color: var(--bark);
+  line-height: 1.6;
+}
+
+/* BONUS */
+.how-bonus {
+  margin-top: 2px;
+  background: rgba(196,168,130,0.08);
+  border: 1px solid rgba(196,168,130,0.2);
+  padding: 36px 48px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.bonus-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--clay);
+  background: rgba(196,168,130,0.12);
+  padding: 8px 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bonus-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--bark);
+  margin-bottom: 8px;
+}
+.bonus-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--stone);
+}
+
+/* RESULTS */
+.results {
+  background: var(--sand);
+  padding: 120px 60px;
+  text-align: center;
+}
+.results-inner { max-width: 960px; margin: 0 auto; }
+.results h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--bark);
+}
+.results h2 em { font-style: italic; color: var(--accent); }
+.results-intro {
+  font-size: 15px;
+  color: var(--stone);
+  max-width: 480px;
+  margin: 0 auto 60px;
+  line-height: 1.8;
+}
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  text-align: left;
+}
+.result-item {
+  background: var(--fog);
+  padding: 36px 32px;
+}
+.result-item p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--stone);
+}
+.result-item p strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--bark);
+  margin-bottom: 8px;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  background: var(--deep);
+  padding: 120px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.testimonials::before {
+  content: '"';
+  position: absolute;
+  top: -40px; left: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 400px;
+  color: rgba(196,168,130,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+.testimonials-inner { max-width: 960px; margin: 0 auto; }
+.testimonials h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 64px;
+}
+.testimonials h2 em { font-style: italic; color: var(--clay); }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+.testi-card {
+  background: rgba(255,255,255,0.03);
+  padding: 40px 36px;
+  border-top: 2px solid rgba(196,168,130,0.15);
+  transition: border-color 0.3s;
+}
+.testi-card:hover { border-color: var(--clay); }
+.testi-card.featured {
+  background: rgba(196,168,130,0.06);
+  border-color: var(--clay);
+  grid-column: span 2;
+}
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(232,221,208,0.85);
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+.testi-card.featured .testi-text { font-size: 26px; }
+.testi-author {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+.testi-source {
+  font-size: 11px;
+  color: var(--stone);
+  margin-top: 4px;
+}
+
+/* OFFER */
+.offer {
+  background: var(--fog);
+  padding: 120px 60px;
+}
+.offer-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.offer h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--bark);
+}
+.offer h2 em { font-style: italic; color: var(--accent); }
+.offer-intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--stone);
+  margin-bottom: 56px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.offer-card {
+  background: var(--deep);
+  padding: 60px;
+  margin-bottom: 20px;
+}
+.offer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.offer-duration {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 36px;
+}
+.offer-includes {
+  list-style: none;
+  margin-bottom: 44px;
+  text-align: left;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.offer-includes li {
+  font-size: 14px;
+  color: rgba(232,221,208,0.5);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.offer-includes li::before { content: '·'; color: var(--clay); flex-shrink: 0; }
+.offer-pricing { margin-bottom: 36px; }
+.offer-price-was {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 300;
+  color: rgba(196,168,130,0.25);
+  text-decoration: line-through;
+  margin-bottom: 6px;
+}
+.offer-price-now {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--clay);
+  line-height: 1;
+}
+.offer-price-note {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(196,168,130,0.35);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.offer-note {
+  background: var(--sand);
+  padding: 28px 36px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--stone);
+  text-align: left;
+}
+
+/* CTA */
+.cta-section {
+  background: var(--bark);
+  padding: 100px 60px;
+  text-align: center;
+}
+.cta-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.cta-section h2 em { font-style: italic; color: var(--clay); }
+.cta-section p {
+  font-size: 15px;
+  color: rgba(232,221,208,0.45);
+  margin-bottom: 48px;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+.cta-note {
+  margin-top: 24px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(196,168,130,0.3);
+}
+
+/* FOOTER */
+footer {
+  background: var(--deep);
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  border-top: 1px solid rgba(196,168,130,0.08);
+}
+footer h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 12px;
+}
+footer h3 em { font-style: italic; color: var(--clay); }
+footer h4 {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 20px;
+}
+footer p { font-size: 13px; color: rgba(232,221,236,0.3); line-height: 1.8; }
+footer ul { list-style: none; }
+footer ul li { margin-bottom: 10px; }
+footer ul a {
+  font-size: 13px;
+  color: rgba(232,221,236,0.3);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+footer ul a:hover { color: var(--clay); }
+footer a { color: rgba(232,221,236,0.3); text-decoration: none; transition: color 0.3s; }
+footer a:hover { color: var(--clay); }
+.footer-bottom {
+  background: var(--deep);
+  padding: 20px 60px;
+  border-top: 1px solid rgba(196,168,130,0.06);
+  display: flex;
+  justify-content: space-between;
+}
+.footer-bottom p { font-size: 11px; color: var(--stone); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.js-loaded .reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.js-loaded .reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  nav { padding: 18px 24px; }
+  .hero { padding: 120px 24px 80px; }
+  .recognition, .what-is, .how, .results, .testimonials, .offer, .cta-section { padding: 80px 24px; }
+  .recognition-grid, .results-grid { grid-template-columns: 1fr; }
+  .what-is-inner { grid-template-columns: 1fr; }
+  .soul-visual { height: 240px; }
+  .soul-ring-outer { width: 220px; height: 220px; }
+  .how-steps { grid-template-columns: 1fr 1fr; }
+  .how-details { grid-template-columns: 1fr; gap: 24px; }
+  .how-bonus { flex-direction: column; gap: 20px; padding: 28px 24px; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .testi-card.featured { grid-column: span 1; }
+  .offer-card { padding: 40px 24px; }
+  footer { grid-template-columns: 1fr; gap: 32px; padding: 48px 24px; }
+  .footer-bottom { flex-direction: column; gap: 8px; padding: 20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Nemanja Vukoje</a>
+  <ul class="nav-links">
+    <li><a href="o-meni.html">O meni</a></li>
+    <li class="nav-dropdown">
+      <span>Akal zajednica</span>
+      <ul class="dropdown-menu">
+        <li><a href="akal.html">O zajednici</a></li>
+        <li><a href="akal-clanovi.html">Prostor za članove</a></li>
+      </ul>
+    </li>
+    <li class="nav-dropdown">
+      <span style="color:var(--clay)">Individualni rad</span>
+      <ul class="dropdown-menu">
+        <li><a href="individual.html">Inner Shift metoda</a></li>
+        <li><a href="aura-tretman.html">Tretman aure</a></li>
+        <li><a href="energetske-veze.html" style="color:var(--clay)">Energetske veze</a></li>
+        <li><a href="licna-mapa.html">Lična mapa</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#testimonials">Utisci</a></li>
+    <li><a href="mailto:info@vukojenemanja.com?subject=Energetske%20veze%20-%20Zakazivanje" class="nav-cta">Kontaktiraj me</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Meni">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="nav-mobile-menu" id="mobileMenu">
+  <button class="nav-mobile-close" onclick="closeMobileMenu()">&#215;</button>
+  <a href="o-meni.html" onclick="closeMobileMenu()">O meni</a>
+  <a href="akal.html" onclick="closeMobileMenu()">Akal zajednica</a>
+  <a href="akal-clanovi.html" onclick="closeMobileMenu()">Prostor za članove</a>
+  <a href="individual.html" onclick="closeMobileMenu()">Individualni rad</a>
+  <a href="aura-tretman.html" onclick="closeMobileMenu()">Tretman aure</a>
+  <a href="energetske-veze.html" onclick="closeMobileMenu()" style="color:var(--clay)">Energetske veze</a>
+  <a href="index.html#testimonials" onclick="closeMobileMenu()">Utisci</a>
+  <a href="mailto:info@vukojenemanja.com?subject=Energetske%20veze%20-%20Zakazivanje" class="mobile-cta" onclick="closeMobileMenu()">Zakaži sesiju</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Online sesija · Zoom · 30 minuta</div>
+    <h1>Prekini veze koje troše.<br><em>Vrati energiju sebi.</em></h1>
+    <p class="hero-sub">Neke osobe i iskustva ostavljaju deo nas sa sobom - čak i kada su odavno prošla. Sesija prekidanja energetskih veza i vraćanja fragmenta duše radi na tom povratku. Da možeš da budeš potpuno svoja.</p>
+    <div class="hero-actions">
+      <a href="mailto:info@vukojenemanja.com?subject=Energetske veze - zakazivanje" class="btn-primary">Zakaži tretman</a>
+      <a href="#kako" class="btn-ghost">Kako funkcioniše</a>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="recognition">
+  <div class="recognition-inner">
+    <div class="section-label reveal">Prepoznaješ li se</div>
+    <h2 class="reveal">Nešto se ne otpušta.<br><em>Iako bi trebalo.</em></h2>
+    <p class="recognition-intro reveal">Ne mora da bude drama. Ponekad je to samo misao koja se vraća. Osoba koja se ne briše. Osećaj da si deo sebe ostavila negde - i taj deo ti nedostaje.</p>
+    <div class="recognition-grid">
+      <div class="recognition-item reveal">
+        <p><strong>Stalno ti dolazi na pamet ista osoba</strong>Prošlo je vreme - možda meseci, možda godine. Ali ta osoba, ta situacija, ta veza - i dalje su tu. Kao da nešto ostaje upleteno, nezavisno od tvoje volje.</p>
+      </div>
+      <div class="recognition-item reveal">
+        <p><strong>Osećaš da ti nešto nedostaje</strong>Kao da si deo sebe "ostavila" negde. Možda u jednoj vezi. Možda u jednom intenzivnom iskustvu. Nisi sigurna gde, ali znaš da ti nešto fali.</p>
+      </div>
+      <div class="recognition-item reveal">
+        <p><strong>Teška iskustva još uvek troše energiju</strong>Situacija je prošla. Ali njen teret nije. Nosiš nešto što bi davno trebalo da ostane iza tebe - a ne prolazi, koliko god se trudila.</p>
+      </div>
+      <div class="recognition-item reveal">
+        <p><strong>Ti si ta koja uvek daje</strong>Brineš o drugima, podržavaš, rešavaš. I nema ničeg lošeg u tome. Ali ako daješ duže vreme bez punjenja, ta energija negde odlazi. I oseća se - kao praznina koja ne prolazi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="what-is">
+  <div class="what-is-inner">
+    <div>
+      <div class="section-label reveal" style="color:var(--clay)">Šta se zapravo dešava</div>
+      <h2 class="reveal">Veze koje troše.<br>Fragmenti koji nedostaju.<br><em>Mogu da se vrate.</em></h2>
+      <p class="reveal">Svako intenzivno iskustvo - i bolno i lepo - ostavlja trag u tvojoj energiji. Ponekad taj trag znači da je deo tvoje energije ostao vezan za drugu osobu, čak i kada je veza davno gotova.</p>
+      <p class="reveal">To se zove energetska veza. Nevidljivi kanal koji drži deo tebe okrenut ka njima. Fragment duše je deo tvoje suštine koji je "ostao" u nekom iskustvu. Oboje drže tvoju energiju rasutom, umesto da bude cela u tebi.</p>
+      <p class="reveal">Ova sesija radi direktno na ovome. Kroz vođenu meditaciju i tehnike isceljenja, radimo na tim vezama i fragmentima - i vraćamo ih tamo gde im je mesto. Tebi.</p>
+    </div>
+    <div class="soul-visual reveal">
+      <div class="soul-ring-outer"></div>
+      <div class="soul-ring-mid"></div>
+      <div class="soul-fragment sf1"></div>
+      <div class="soul-fragment sf2"></div>
+      <div class="soul-fragment sf3"></div>
+      <div class="soul-fragment sf4"></div>
+      <div class="soul-fragment sf5"></div>
+      <div class="soul-fragment sf6"></div>
+      <div class="soul-core">
+        <span>ti</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="kako">
+  <div class="how-inner">
+    <div class="section-label reveal">Tok sesije</div>
+    <h2 class="reveal">Kako izgleda<br><em>tretman iznutra.</em></h2>
+    <p class="how-intro reveal">Sesija je vođena, online, i u potpunosti prilagođena tvom stanju tog dana. Ne treba ništa da znaš unapred. Treba samo da budeš otvorena.</p>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="how-step-num">01</div>
+        <div class="how-step-title">Razgovaramo</div>
+        <p>Kratko pričamo o tome šta te opterećuje. Ko ti dolazi na um. Gde osećaš tu nevidljivu vezu ili prazninu u sebi.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">02</div>
+        <div class="how-step-title">Tehnika isceljenja</div>
+        <p>Uvodim te u duboko stanje opuštenosti kroz vođenu meditaciju. Telo se opušta, um se smiruje. U tom stanju isceljenje ide dublje.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">03</div>
+        <div class="how-step-title">Osećaš se lakše</div>
+        <p>Mnoge žene opisuju osećaj lakoće koji dugo nisu imale. Lakše u telu, slobodnije od misli. Pune energije koja je konačno njihova.</p>
+      </div>
+    </div>
+    <div class="how-details reveal">
+      <div class="how-detail-item">
+        <div class="how-detail-icon">30'</div>
+        <div class="how-detail-label">Trajanje</div>
+        <div class="how-detail-value">Oko 30 minuta, u zavisnosti od tvog stanja</div>
+      </div>
+      <div class="how-detail-item">
+        <div class="how-detail-icon">Zoom</div>
+        <div class="how-detail-label">Gde</div>
+        <div class="how-detail-value">Online, iz udobnosti svog prostora</div>
+      </div>
+      <div class="how-detail-item">
+        <div class="how-detail-icon">+</div>
+        <div class="how-detail-label">Bonus</div>
+        <div class="how-detail-value">Meditacija za integraciju</div>
+      </div>
+    </div>
+    <div class="how-bonus reveal">
+      <div class="bonus-label">Bonus</div>
+      <div class="bonus-content">
+        <div class="bonus-title">Meditacija za integraciju</div>
+        <p>Nakon sesije dobijaš meditaciju za integraciju, za praksu u danima koji slede. Da promena ostane i produbi se.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results">
+  <div class="results-inner">
+    <div class="section-label reveal">Šta se menja</div>
+    <h2 class="reveal">Ono što žene osete<br><em>nakon tretmana.</em></h2>
+    <p class="results-intro reveal">Promena se oseća. Ne samo u mislima - nego u telu. U osećaju tišine na mestu gde je bila buka. U lakoći gde je bila težina.</p>
+    <div class="results-grid">
+      <div class="result-item reveal">
+        <p><strong>Sloboda od misli</strong>Osoba ili situacija koja te je preokupirala više nema isti naboj. Možeš da pomisliš na nju bez da te povuče. To je pravo puštanje.</p>
+      </div>
+      <div class="result-item reveal">
+        <p><strong>Osećaj celovitosti</strong>Deo koji je nedostajao se vraća. Ne kao spoljašnja promena - nego kao unutrašnji osećaj da si ponovo sva ovde.</p>
+      </div>
+      <div class="result-item reveal">
+        <p><strong>Energija koja je tvoja</strong>Veze i fragmenti troše veliku energiju. Kada se oslobode, tu energiju možeš da koristiš za sebe - za ono što zaista želiš.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <h2 class="reveal">Šta kažu<br><em>nakon sesije.</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card featured reveal">
+        <p class="testi-text">"Tri godine nisam mogla da ga pustim. Nakon sesije, nešto se u meni promenilo. Nije nestalo, ali je pušteno. Konačno."</p>
+        <div class="testi-author">Vesna M., Beograd</div>
+        <div class="testi-source">Nakon tretmana prekidanja energetskih veza</div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="testi-text">"Nisam znala da ta veza još uvek troši moju energiju. Izašla sam osećajući se celom na način koji ne pamtim."</p>
+        <div class="testi-author">Kristina L., Ljubljana</div>
+        <div class="testi-source">Nakon sesije vraćanja fragmenta duše</div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="testi-text">"Dolazila sam sa skepticizmom. Izašla sam sa mirom koji traje već nedelju dana."</p>
+        <div class="testi-author">Nataša P., Novi Sad</div>
+        <div class="testi-source">Nakon tretmana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="rezervisi">
+  <div class="offer-inner">
+    <div class="section-label reveal">Tretman</div>
+    <h2 class="reveal">Sve što dobijaš<br><em>u jednoj sesiji.</em></h2>
+    <p class="offer-intro reveal">Mnoge osete razliku već nakon jedne sesije. Bez dugih procesa. Samo 30 minuta - i vraćaš sebi ono što je tvoje.</p>
+    <div class="offer-card reveal">
+      <div class="offer-name">Tretman prekidanja energetskih veza<br>i vraćanja fragmenta duše</div>
+      <div class="offer-duration">Online sesija · Zoom · 30 minuta</div>
+      <ul class="offer-includes">
+        <li>Vođena meditacija i tehnika isceljenja</li>
+        <li>Prekidanje energetskih veza</li>
+        <li>Vraćanje fragmenata duše koji su ostali sa drugima</li>
+        <li>Intuitivni rad prilagođen tvom stanju i tvojoj priči</li>
+        <li>Meditacija za integraciju - za praksu u danima nakon sesije</li>
+        <li>Detaljna uputstva pre sesije na email</li>
+      </ul>
+      <div class="offer-pricing">
+        <div class="offer-price-was">66&euro;</div>
+        <div class="offer-price-now">44&euro;</div>
+        <div class="offer-price-note">Promo period · Ograničeno</div>
+      </div>
+      <a href="mailto:info@vukojenemanja.com?subject=Energetske veze - zakazivanje" class="btn-primary">Zakaži tretman</a>
+    </div>
+    <div class="offer-note reveal">
+      Nakon uplate dobićeš email sa detaljnim uputstvima i videom koji objašnjava kako da se pripremiš. Termin zakazujemo individualno, prema tvom i mom rasporedu.
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="reveal" style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(196,168,130,0.35);margin-bottom:36px;">Ne treba ti ništa posebno · Ne treba iskustvo ni priprema</p>
+  <h2 class="reveal">Nisi sigurna da li je ovo za tebe?<br><em>Piši mi.</em></h2>
+  <p class="reveal">Odgovoriću ti i zajedno ćemo videti da li je ovo pravi korak za tebe upravo sada. Bez pritiska.</p>
+  <a href="mailto:info@vukojenemanja.com?subject=Pitanje o tretmanu energetskih veza" class="btn-primary reveal">Pošalji poruku</a>
+  <p class="cta-note reveal">Sesije su online · Na srpskom i engleskom · Svugde u svetu</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <h3>Nemanja<br><em>Vukoje</em></h3>
+    <p>Energy Healer · Soul Coach · Kundalini Yoga Teacher<br>Beč, Austrija · Online svugde<br>Srpski i engleski</p>
+  </div>
+  <div>
+    <h4>Istraži</h4>
+    <ul>
+      <li><a href="https://vukojenemanja.com">Početna</a></li>
+      <li><a href="https://vukojenemanja.com/akal.html">Akal zajednica</a></li>
+      <li><a href="https://vukojenemanja.com/individual.html">Individualni rad</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Kontakt</h4>
+    <p>
+      <a href="mailto:info@vukojenemanja.com">info@vukojenemanja.com</a><br><br>
+      <a href="https://instagram.com/vukoje.nemanja">@vukoje.nemanja</a>
+    </p>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>&copy; 2026 The Art of Connection Vienna &ndash; Nemanja Vukoje &middot; Sachsenplatz 9, 1200 Beč</p>
+  <p><a href="agb.html" style="color:var(--stone);text-decoration:none;">Uslovi</a> &middot; <a href="datenschutz.html" style="color:var(--stone);text-decoration:none;">Privatnost</a> &middot; <a href="impressum.html" style="color:var(--stone);text-decoration:none;">Impresum</a> &middot; <a href="#" onclick="nvShowNewsletter();return false;" style="color:var(--stone);text-decoration:none;">Newsletter</a></p>
+</div>
+
+<script>
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const btn = document.getElementById('hamburgerBtn');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.body.classList.add('js-loaded');
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(function(el) {
+  observer.observe(el);
+});
+</script>
+
+<!-- Email popup -->
+<link rel="stylesheet" href="../popup.css">
+<div id="nv-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="nv-popup-title">
+  <div id="nv-popup">
+    <button id="nv-popup-close" aria-label="Zatvori">&#215;</button>
+    <div id="nv-popup-label">Newsletter + broj duše &ndash; besplatno</div>
+    <h2 id="nv-popup-title">Pridruži se listi.<br><em>Dobij broj duše.</em></h2>
+    <p id="nv-popup-sub">Prijavi se na moj newsletter i odmah dobij besplatno čitanje svog broja duše po tantričkoj numerologiji.</p>
+    <form id="nv-popup-form" novalidate>
+      <input type="text" id="nv-popup-name" name="first_name" placeholder="Tvoje ime" autocomplete="given-name">
+      <input type="email" id="nv-popup-email" name="email" placeholder="Tvoj email" required autocomplete="email">
+      <label id="nv-popup-soul-opt">
+        <input type="checkbox" id="nv-popup-soul-check" checked>
+        <span id="nv-popup-soul-opt-label">Želim da saznam i broj duše</span>
+      </label>
+      <div id="nv-popup-dob-wrap">
+        <label id="nv-popup-dob-label">Datum rođenja</label><input type="date" id="nv-popup-dob" name="dob" autocomplete="bday">
+      </div>
+      <label id="nv-popup-consent">
+        <input type="checkbox" id="nv-popup-consent-check" required>
+        <span id="nv-popup-consent-label">Slažem se da primam emailove i razumem da mogu da se odjavim u svakom trenutku. Pročitala sam <a href="/srb/datenschutz.html" target="_blank">Politiku privatnosti</a>.</span>
+      </label>
+      <button type="submit" id="nv-popup-submit">Otkrij broj</button>
+      <div id="nv-popup-error"></div>
+    </form>
+    <p id="nv-popup-note">Bez spama. Odjava u svakom trenutku.</p>
+    <div id="nv-popup-success">
+      <div id="nv-popup-soul-result">
+        <p>Tvoj broj duše je <strong id="nv-popup-soul-num" style="font-style:normal;color:#9B6B3A"></strong>.</p>
+        <span class="success-sub" style="display:block;margin-top:10px">Preuzmi svoje besplatno čitanje:</span>
+        <a id="nv-popup-soul-link" href="#" target="_blank" style="display:inline-block;margin-top:10px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#1E1712;background:#C4A882;padding:12px 24px;text-decoration:none;">Preuzmi PDF</a>
+      </div>
+      <div id="nv-popup-newsletter-result" style="display:none">
+        <p>Hvala na prijavi!</p>
+        <span class="success-sub" style="display:block;margin-top:8px">Proveri inbox (i spam folder) - stiže za koji trenutak.</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../popup.js"></script>
+<script src="../cookie-banner.js"></script>
+</body>
+</html>

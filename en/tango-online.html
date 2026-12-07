@@ -686,7 +686,6 @@ nav.scrolled {
 }
 .faq-item {
   border-top: 1px solid rgba(196,168,130,0.25);
-  padding: 28px 0;
 }
 .faq-item:last-child { border-bottom: 1px solid rgba(196,168,130,0.25); }
 .faq-q {
@@ -694,12 +693,45 @@ nav.scrolled {
   font-size: 20px;
   font-weight: 400;
   color: var(--bark);
-  margin-bottom: 12px;
+  padding: 24px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  user-select: none;
+  transition: color 0.3s;
 }
+.faq-q:hover { color: var(--accent); }
+.faq-q-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  position: relative;
+  color: var(--clay);
+}
+.faq-q-icon::before,
+.faq-q-icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.faq-q-icon::before { width: 14px; height: 1px; top: 50%; left: 3px; transform: translateY(-50%); }
+.faq-q-icon::after { width: 1px; height: 14px; left: 50%; top: 3px; transform: translateX(-50%); }
+.faq-item.open .faq-q-icon::after { opacity: 0; transform: translateX(-50%) rotate(90deg); }
 .faq-a {
   font-size: 14px;
   line-height: 1.9;
   color: var(--stone);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding-bottom 0.4s;
+  padding-bottom: 0;
+}
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding-bottom: 24px;
 }
 
 /* CTA SECTION */
@@ -837,7 +869,7 @@ footer a:hover { color: var(--clay); }
   <div class="hero-content">
     <div class="hero-label">Live online · Every Tuesday · 20:00 CET</div>
     <h1>Learn to dance tango.<br><em>From wherever you are.</em></h1>
-    <p class="hero-sub">Live online classes with real feedback. 90 minutes every Thursday that changes how you move, how you listen, and how you connect.</p>
+    <p class="hero-sub">Live online classes with real feedback. 90 minutes every Tuesday that changes how you move, how you listen, and how you connect.</p>
     <div class="hero-actions">
       <a href="mailto:info@vukojenemanja.com?subject=Tango%20Online%20-%20Trial%20Class%20December%2022" class="btn-primary">Join the trial class - Dec 22</a>
       <a href="#how" class="btn-ghost">How it works</a>
@@ -875,7 +907,7 @@ footer a:hover { color: var(--clay); }
       <p class="reveal">We also developed our own app for the classes. Everything you need in one place - material, structure, and your learning path, all from your own home.</p>
     </div>
     <div class="tango-visual reveal">
-      <img src="../assets/images/tango-park.jpg" alt="Art of Connection Vienna - tango online classes">
+      <img src="../assets/images/tango-opera.jpg" alt="Flora and Nemanja dancing in front of Vienna Staatsoper" style="object-position: center center;">
     </div>
   </div>
 </section>
@@ -1015,23 +1047,23 @@ footer a:hover { color: var(--clay); }
     <p class="faq-intro reveal">If your question isn't here, write to us. We answer everything.</p>
 
     <div class="faq-item reveal">
-      <div class="faq-q">Do I need any experience to join?</div>
+      <div class="faq-q" onclick="toggleFaq(this)">Do I need any experience to join?<span class="faq-q-icon" aria-hidden="true"></span></div>
       <div class="faq-a">No. The class is open level, which means complete beginners are welcome. We start from the basics every session, so there is no moment where you feel lost or left behind.</div>
     </div>
     <div class="faq-item reveal">
-      <div class="faq-q">Do I need a partner?</div>
-      <div class="faq-a">No. The first 45 minutes are solo technique, which you do completely on your own. For the partnered part, we work with rotation and pairing within the group - you don't need to bring anyone.</div>
+      <div class="faq-q" onclick="toggleFaq(this)">Do I need a partner?<span class="faq-q-icon" aria-hidden="true"></span></div>
+      <div class="faq-a">It would be nice, but not necessarily. The first 45 minutes are solo technique, which you do completely on your own. For the partnered part, we use those concepts to make it in the couple.</div>
     </div>
     <div class="faq-item reveal">
-      <div class="faq-q">What if I miss a class?</div>
+      <div class="faq-q" onclick="toggleFaq(this)">What if I miss a class?<span class="faq-q-icon" aria-hidden="true"></span></div>
       <div class="faq-a">Every class is recorded and you get access to all recordings for the whole month. So if you miss a Tuesday, you can catch up on your own time before the next one.</div>
     </div>
     <div class="faq-item reveal">
-      <div class="faq-q">What do I need to participate?</div>
+      <div class="faq-q" onclick="toggleFaq(this)">What do I need to participate?<span class="faq-q-icon" aria-hidden="true"></span></div>
       <div class="faq-a">Zoom, a phone or laptop, and enough space to take a few steps. No special shoes required at the beginning - socks work fine on most floors.</div>
     </div>
     <div class="faq-item reveal">
-      <div class="faq-q">Can I cancel anytime?</div>
+      <div class="faq-q" onclick="toggleFaq(this)">Can I cancel anytime?<span class="faq-q-icon" aria-hidden="true"></span></div>
       <div class="faq-a">Yes. There is no long-term commitment. You pay monthly and can stop whenever you want.</div>
     </div>
   </div>
@@ -1052,7 +1084,7 @@ footer a:hover { color: var(--clay); }
 <footer>
   <div>
     <h3>Art of Connection <em>Vienna</em></h3>
-    <p>Live online tango classes. Every Thursday, 20:00 CET. Open to all levels, from anywhere in the world.</p>
+    <p>Live online tango classes. Every Tuesday, 20:00 CET. Open to all levels, from anywhere in the world.</p>
   </div>
   <div>
     <h4>Classes</h4>
@@ -1091,6 +1123,13 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
 
 function toggleMobileMenu() {
   document.getElementById('mobileMenu').classList.toggle('open');

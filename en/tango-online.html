@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Consent Mode v2 default (must be before gtag loads) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'analytics_storage': 'denied',
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'wait_for_update': 500
+  });
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSMHMQD13N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NSMHMQD13N', { 'anonymize_ip': true });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Tango Classes | Art of Connection Vienna</title>
+<meta name="description" content="Live online tango classes every Thursday at 20:00 CET. 45 min solo technique + 45 min partnered. Real feedback, real progress. Open level. Join from anywhere.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --clay:   #C4A882;
+  --sand:   #E8DDD0;
+  --bark:   #3D2E1E;
+  --fog:    #F5F1EC;
+  --stone:  #8A8070;
+  --deep:   #1E1712;
+  --accent: #9B6B3A;
+  --warm:   #D4B896;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--fog);
+  color: var(--bark);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10,8,5,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(196,168,130,0.12);
+  transition: background 0.4s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(26,18,8,0.95);
+  padding: 14px 60px;
+  border-bottom: 1px solid rgba(196,168,130,0.2);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--fog);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: color 0.4s;
+}
+.nav-logo em { font-style: italic; color: var(--clay); }
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,241,236,0.8);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--clay); }
+.nav-cta {
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  color: var(--clay) !important;
+  border: 1px solid rgba(196,168,130,0.5);
+  padding: 8px 20px;
+  text-decoration: none;
+  transition: all 0.3s !important;
+}
+.nav-cta:hover { background: var(--clay) !important; color: var(--deep) !important; }
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-hamburger span {
+  width: 22px; height: 1px;
+  background: var(--fog);
+  transition: all 0.3s;
+  display: block;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.nav-mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--fog);
+  z-index: 99;
+  flex-direction: column;
+  padding: 100px 40px 40px;
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu a {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bark);
+  text-decoration: none;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(196,168,130,0.15);
+  transition: color 0.3s;
+}
+.nav-mobile-menu a:first-child { border-top: 1px solid rgba(196,168,130,0.08); }
+.nav-mobile-menu a:hover { color: var(--clay); }
+.nav-mobile-menu a.mobile-cta { color: var(--clay); }
+.nav-mobile-close {
+  position: absolute;
+  top: 24px; right: 24px;
+  background: none; border: none;
+  font-size: 28px;
+  color: var(--bark);
+  cursor: pointer;
+  line-height: 1;
+}
+@media (max-width: 900px) {
+  nav { padding: 18px 24px; }
+  nav.scrolled { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 40px 100px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/images/tango-opera.jpg') center 30%/cover no-repeat;
+  opacity: 0.28;
+}
+.hero-content { position: relative; z-index: 2; max-width: 760px; }
+.hero-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.2s both;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 6vw, 84px);
+  font-weight: 300;
+  color: var(--sand);
+  line-height: 1.08;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.4s both;
+}
+.hero h1 em { font-style: italic; color: var(--clay); }
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.85;
+  color: rgba(232,221,208,0.5);
+  max-width: 580px;
+  margin: 0 auto 52px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.6s both;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s both;
+}
+.btn-primary {
+  display: inline-block;
+  padding: 18px 44px;
+  background: var(--clay);
+  color: var(--deep);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-primary:hover { background: var(--warm); }
+.btn-ghost {
+  display: inline-block;
+  padding: 18px 44px;
+  border: 1px solid rgba(196,168,130,0.35);
+  color: var(--clay);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.btn-ghost:hover { border-color: var(--clay); background: rgba(196,168,130,0.06); }
+
+/* RECOGNITION */
+.recognition {
+  background: var(--fog);
+  padding: 120px 60px;
+}
+.recognition-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+.section-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 32px;
+}
+.recognition h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: var(--bark);
+}
+.recognition h2 em { font-style: italic; color: var(--accent); }
+.recognition-intro {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--stone);
+  max-width: 600px;
+  margin: 0 auto 64px;
+}
+.recognition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  text-align: left;
+}
+.recognition-item {
+  background: var(--sand);
+  padding: 36px 32px;
+  border-top: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.recognition-item:hover { border-color: var(--clay); }
+.recognition-item p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--stone);
+}
+.recognition-item p strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--bark);
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+/* WHY ONLINE */
+.why-online {
+  background: var(--bark);
+  padding: 120px 60px;
+}
+.why-online-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.why-online h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 300;
+  color: var(--sand);
+  line-height: 1.15;
+  margin-bottom: 32px;
+}
+.why-online h2 em { font-style: italic; color: var(--clay); }
+.why-online p {
+  font-size: 15px;
+  line-height: 1.95;
+  color: rgba(232,221,208,0.6);
+  margin-bottom: 20px;
+}
+.why-online .section-label { color: var(--clay); }
+
+.tango-visual {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+}
+.tango-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* CLASS STRUCTURE */
+.how {
+  background: var(--fog);
+  padding: 120px 60px;
+}
+.how-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.how h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--bark);
+}
+.how h2 em { font-style: italic; color: var(--accent); }
+.how-intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--stone);
+  max-width: 560px;
+  margin-bottom: 64px;
+}
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+.how-step {
+  background: var(--sand);
+  padding: 36px 28px;
+  border-top: 2px solid rgba(196,168,130,0.2);
+  transition: border-color 0.3s;
+}
+.how-step:hover { border-color: var(--clay); }
+.how-step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--clay);
+  opacity: 0.25;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.how-step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--bark);
+  margin-bottom: 10px;
+}
+.how-step p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--stone);
+}
+.how-details {
+  background: var(--sand);
+  padding: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+.how-detail-item { text-align: center; }
+.how-detail-icon {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--clay);
+  margin-bottom: 10px;
+}
+.how-detail-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 6px;
+}
+.how-detail-value {
+  font-size: 14px;
+  color: var(--bark);
+  line-height: 1.6;
+}
+
+/* MONTHLY EXTRAS */
+.extras {
+  background: var(--sand);
+  padding: 2px 0 0;
+}
+.extras-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 60px;
+}
+.extras h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--bark);
+  margin-bottom: 8px;
+}
+.extras h3 em { font-style: italic; color: var(--accent); }
+.extras-intro {
+  font-size: 14px;
+  color: var(--stone);
+  margin-bottom: 36px;
+}
+.extras-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.extras-card {
+  background: var(--fog);
+  padding: 36px 32px;
+  border-top: 2px solid rgba(196,168,130,0.2);
+  transition: border-color 0.3s;
+}
+.extras-card:hover { border-color: var(--clay); }
+.extras-tag {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 14px;
+}
+.extras-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--bark);
+  margin-bottom: 10px;
+}
+.extras-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--stone);
+}
+
+/* TEACHERS */
+.teachers {
+  background: var(--bark);
+  padding: 120px 60px;
+}
+.teachers-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+.teachers h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--sand);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.teachers h2 em { font-style: italic; color: var(--clay); }
+.teachers-intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: rgba(232,221,208,0.5);
+  max-width: 560px;
+  margin: 0 auto 64px;
+}
+.teachers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  text-align: left;
+}
+.teacher-card {
+  background: rgba(255,255,255,0.03);
+  padding: 48px 40px;
+  border-top: 2px solid rgba(196,168,130,0.15);
+  transition: border-color 0.3s;
+}
+.teacher-card:hover { border-color: var(--clay); }
+.teacher-role {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 16px;
+}
+.teacher-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 20px;
+  line-height: 1;
+}
+.teacher-card p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(232,221,208,0.5);
+}
+
+/* OFFER */
+.offer {
+  background: var(--fog);
+  padding: 120px 60px;
+}
+.offer-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.offer h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--bark);
+}
+.offer h2 em { font-style: italic; color: var(--accent); }
+.offer-intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--stone);
+  margin-bottom: 56px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.offer-card {
+  background: var(--deep);
+  padding: 60px;
+  margin-bottom: 2px;
+}
+.offer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 8px;
+}
+.offer-duration {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 36px;
+}
+.offer-includes {
+  list-style: none;
+  margin-bottom: 44px;
+  text-align: left;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.offer-includes li {
+  font-size: 14px;
+  color: rgba(232,221,208,0.5);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.offer-includes li::before { content: '·'; color: var(--clay); flex-shrink: 0; }
+.offer-pricing { margin-bottom: 36px; }
+.offer-price-now {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  font-weight: 300;
+  color: var(--clay);
+  line-height: 1;
+}
+.offer-price-note {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(196,168,130,0.35);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.offer-trial {
+  background: rgba(196,168,130,0.06);
+  border: 1px solid rgba(196,168,130,0.2);
+  padding: 36px 48px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.trial-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--clay);
+  background: rgba(196,168,130,0.12);
+  padding: 8px 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.trial-content h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--bark);
+  margin-bottom: 8px;
+}
+.trial-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--stone);
+  text-align: left;
+}
+
+/* Q&A */
+.faq {
+  background: var(--sand);
+  padding: 120px 60px;
+}
+.faq-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.faq h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--bark);
+}
+.faq h2 em { font-style: italic; color: var(--accent); }
+.faq-intro {
+  font-size: 15px;
+  color: var(--stone);
+  margin-bottom: 56px;
+  line-height: 1.8;
+}
+.faq-item {
+  border-top: 1px solid rgba(196,168,130,0.25);
+  padding: 28px 0;
+}
+.faq-item:last-child { border-bottom: 1px solid rgba(196,168,130,0.25); }
+.faq-q {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--bark);
+  margin-bottom: 12px;
+}
+.faq-a {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--stone);
+}
+
+/* CTA SECTION */
+.cta-section {
+  background: var(--bark);
+  padding: 100px 60px;
+  text-align: center;
+}
+.cta-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.cta-section h2 em { font-style: italic; color: var(--clay); }
+.cta-section p {
+  font-size: 15px;
+  color: rgba(232,221,208,0.45);
+  margin-bottom: 48px;
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+.cta-note {
+  margin-top: 24px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(196,168,130,0.3);
+}
+
+/* FOOTER */
+footer {
+  background: var(--deep);
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  border-top: 1px solid rgba(196,168,130,0.08);
+}
+footer h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 12px;
+}
+footer h3 em { font-style: italic; color: var(--clay); }
+footer h4 {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 20px;
+}
+footer p { font-size: 13px; color: rgba(232,221,236,0.3); line-height: 1.8; }
+footer ul { list-style: none; }
+footer ul li { margin-bottom: 10px; }
+footer ul a {
+  font-size: 13px;
+  color: rgba(232,221,236,0.3);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+footer ul a:hover { color: var(--clay); }
+footer a { color: rgba(232,221,236,0.3); text-decoration: none; transition: color 0.3s; }
+footer a:hover { color: var(--clay); }
+.footer-bottom {
+  background: var(--deep);
+  padding: 20px 60px;
+  border-top: 1px solid rgba(196,168,130,0.06);
+  display: flex;
+  justify-content: space-between;
+}
+.footer-bottom p { font-size: 11px; color: var(--stone); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.js-loaded .reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.js-loaded .reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  nav { padding: 18px 24px; }
+  .hero { padding: 120px 24px 80px; }
+  .recognition, .why-online, .how, .teachers, .offer, .cta-section { padding: 80px 24px; }
+  .recognition-grid { grid-template-columns: 1fr; }
+  .why-online-inner { grid-template-columns: 1fr; }
+  .tango-visual { height: 220px; }
+  .how-steps { grid-template-columns: 1fr; }
+  .how-details { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .extras-grid, .teachers-grid { grid-template-columns: 1fr; }
+  .faq { padding: 80px 24px; }
+  .offer-card { padding: 40px 24px; }
+  .offer-trial { flex-direction: column; gap: 20px; padding: 28px 24px; }
+  .extras-inner { padding: 40px 24px; }
+  footer { grid-template-columns: 1fr; gap: 32px; padding: 48px 24px; }
+  .footer-bottom { flex-direction: column; gap: 8px; padding: 20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Art of Connection <em>Vienna</em></a>
+  <ul class="nav-links">
+    <li><a href="#why-online">About the classes</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="mailto:info@vukojenemanja.com?subject=Tango%20Online%20-%20Trial%20Class%20December%2022" class="nav-cta">Join trial class</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="nav-mobile-menu" id="mobileMenu">
+  <button class="nav-mobile-close" onclick="closeMobileMenu()">x</button>
+  <a href="#why-online" onclick="closeMobileMenu()">About the classes</a>
+  <a href="#how" onclick="closeMobileMenu()">How it works</a>
+  <a href="#teachers" onclick="closeMobileMenu()">Teachers</a>
+  <a href="mailto:info@vukojenemanja.com?subject=Tango%20Online%20-%20Trial%20Class" class="mobile-cta" onclick="closeMobileMenu()">Join trial class</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-label">Live online · Every Tuesday · 20:00 CET</div>
+    <h1>Learn to dance tango.<br><em>From wherever you are.</em></h1>
+    <p class="hero-sub">Live online classes with real feedback. 90 minutes every Thursday that changes how you move, how you listen, and how you connect.</p>
+    <div class="hero-actions">
+      <a href="mailto:info@vukojenemanja.com?subject=Tango%20Online%20-%20Trial%20Class%20December%2022" class="btn-primary">Join the trial class - Dec 22</a>
+      <a href="#how" class="btn-ghost">How it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="recognition">
+  <div class="recognition-inner">
+    <div class="section-label reveal">Does this sound familiar</div>
+    <h2 class="reveal">You've wanted to dance.<br><em>Something kept stopping you.</em></h2>
+    <p class="recognition-intro reveal">No studio nearby. No partner. No idea where to start. We built these classes for exactly that.</p>
+    <div class="recognition-grid">
+      <div class="recognition-item reveal">
+        <p><strong>No studio in reach</strong>The lessons you found are too far, at the wrong time, or just not quite right for where you live. The desire is there - the opportunity hasn't been.</p>
+      </div>
+      <div class="recognition-item reveal">
+        <p><strong>You don't know where to begin</strong>Tango looks beautiful but feels out of reach. You wonder if you're too late, too stiff, or too inexperienced to start. You're not.</p>
+      </div>
+<div class="recognition-item reveal">
+        <p><strong>You started once and stopped</strong>Life interrupted. The feeling never left. You just never found the right moment - or the right class - to return.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ONLINE -->
+<section class="why-online" id="why-online">
+  <div class="why-online-inner">
+    <div>
+      <div class="section-label reveal">Why online works</div>
+      <h2 class="reveal">The same connection.<br><em>No commute required.</em></h2>
+      <p class="reveal">We teach live over Zoom. Not recorded videos, not tutorials to follow alone - real classes where you can be seen, corrected, and guided in the moment. You get the same feedback you would standing in a studio.</p>
+      <p class="reveal">We also developed our own app for the classes. Everything you need in one place - material, structure, and your learning path, all from your own home.</p>
+    </div>
+    <div class="tango-visual reveal">
+      <img src="../assets/images/tango-park.jpg" alt="Art of Connection Vienna - tango online classes">
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="section-label reveal">Every Tuesday</div>
+    <h2 class="reveal">90 minutes,<br><em>structured for real progress.</em></h2>
+    <p class="how-intro reveal">Each class is divided into two parts. First you work alone, then with a partner. Both matter. Both build you.</p>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="how-step-num">01</div>
+        <div class="how-step-title">Solo technique</div>
+        <p>45 minutes focused on your own body. How you walk. How you shift weight. How you generate and receive movement. The foundation everything else is built on.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">02</div>
+        <div class="how-step-title">Partnered work</div>
+        <p>45 minutes of leading and following. Simple figures, basic steps, the vocabulary of tango. You learn to communicate through movement - with another person, in real time.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">03</div>
+        <div class="how-step-title">Live feedback</div>
+        <p>Throughout the class you receive direct feedback as if you were in the studio. You are not watching. You are dancing.</p>
+      </div>
+    </div>
+    <div class="how-details reveal">
+      <div class="how-detail-item">
+        <div class="how-detail-icon">Tue</div>
+        <div class="how-detail-label">Day</div>
+        <div class="how-detail-value">Every Tuesday</div>
+      </div>
+      <div class="how-detail-item">
+        <div class="how-detail-icon">20h</div>
+        <div class="how-detail-label">Time</div>
+        <div class="how-detail-value">20:00 CET</div>
+      </div>
+      <div class="how-detail-item">
+        <div class="how-detail-icon">90'</div>
+        <div class="how-detail-label">Duration</div>
+        <div class="how-detail-value">90 minutes total</div>
+      </div>
+      <div class="how-detail-item">
+        <div class="how-detail-icon">Zoom</div>
+        <div class="how-detail-label">Platform</div>
+        <div class="how-detail-value">Live on Zoom + our app</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONTHLY EXTRAS -->
+<section class="extras">
+  <div class="extras-inner">
+    <div class="section-label reveal">Once a month</div>
+    <h3 class="reveal">Special evenings<br><em>for deeper work.</em></h3>
+    <p class="extras-intro reveal">In addition to the weekly Thursday class, each month brings two focused evenings.</p>
+    <div class="extras-grid">
+      <div class="extras-card reveal">
+        <div class="extras-tag">Monthly</div>
+        <h4>Ladies Technique Evening</h4>
+        <p>A dedicated session for followers. Footwork, presence, the axis, the adornments - the details that make the difference between following and truly dancing.</p>
+      </div>
+      <div class="extras-card reveal">
+        <div class="extras-tag">Monthly</div>
+        <h4>Men's Technique Evening</h4>
+        <p>A dedicated session for leaders. The embrace, the intention, how to guide clearly without force - what it means to hold space for another person on the floor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section class="teachers" id="teachers">
+  <div class="teachers-inner">
+    <div class="section-label reveal">Your teachers</div>
+    <h2 class="reveal">Two people who dance.<br><em>And know how to teach it.</em></h2>
+    <p class="teachers-intro reveal">We don't just perform tango - we spend our time teaching it. That difference shows in the class.</p>
+    <div class="teachers-photo reveal" style="margin-bottom:2px;overflow:hidden;height:360px;">
+      <img src="../assets/images/tango-group.jpg" alt="Art of Connection Vienna tango class" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+    </div>
+    <div class="teachers-grid">
+      <div class="teacher-card reveal">
+        <div class="teacher-role">Teacher</div>
+        <div class="teacher-name">Flora</div>
+        <p>Flora brings precision and warmth to every class. Her focus on the follower's role - presence, axis, listening - gives students a foundation that holds up on any floor, in any city.</p>
+      </div>
+      <div class="teacher-card reveal">
+        <div class="teacher-role">Teacher</div>
+        <div class="teacher-name">Nemanja</div>
+        <p>Nemanja teaches the connection before the figures. His approach to leading is about clarity and invitation - giving followers the space to bring their own expression to the dance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="offer">
+  <div class="offer-inner">
+    <div class="section-label reveal">What's included</div>
+    <h2 class="reveal">Everything you need<br><em>to actually start.</em></h2>
+    <p class="offer-intro reveal">One monthly subscription. No long-term commitment. Cancel anytime. Spots are limited - we keep the group small so the feedback stays real.</p>
+    <div class="offer-card reveal">
+      <div class="offer-name">Art of Connection Online</div>
+      <div class="offer-duration">Monthly membership · Limited spots</div>
+      <ul class="offer-includes">
+        <li>4 live Tuesday classes (45 min solo + 45 min partnered)</li>
+        <li>Monthly Ladies Technique Evening</li>
+        <li>Monthly Men's Technique Evening</li>
+        <li>Recordings of all classes for the entire month</li>
+        <li>Access to our class app</li>
+        <li>Direct feedback from both teachers</li>
+        <li>Open level - beginners welcome</li>
+      </ul>
+      <div class="offer-pricing">
+        <div class="offer-price-now">66<span style="font-size:36px">€</span></div>
+        <div class="offer-price-note">per month</div>
+      </div>
+      <a href="mailto:info@vukojenemanja.com?subject=Tango%20Online%20-%20Join" class="btn-primary" style="font-size:11px;letter-spacing:2px;">Start your membership</a>
+    </div>
+    <div class="offer-trial reveal">
+      <div class="trial-label">Try it first</div>
+      <div class="trial-content">
+        <h4>Trial Class - December 22</h4>
+        <p>Not sure yet? Join us for a single trial class on December 22 and see how it feels before you commit. Write to us and we'll send you the details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q&A -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="section-label reveal">Questions</div>
+    <h2 class="reveal">What people<br><em>usually ask first.</em></h2>
+    <p class="faq-intro reveal">If your question isn't here, write to us. We answer everything.</p>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">Do I need any experience to join?</div>
+      <div class="faq-a">No. The class is open level, which means complete beginners are welcome. We start from the basics every session, so there is no moment where you feel lost or left behind.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">Do I need a partner?</div>
+      <div class="faq-a">No. The first 45 minutes are solo technique, which you do completely on your own. For the partnered part, we work with rotation and pairing within the group - you don't need to bring anyone.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">What if I miss a class?</div>
+      <div class="faq-a">Every class is recorded and you get access to all recordings for the whole month. So if you miss a Tuesday, you can catch up on your own time before the next one.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">What do I need to participate?</div>
+      <div class="faq-a">Zoom, a phone or laptop, and enough space to take a few steps. No special shoes required at the beginning - socks work fine on most floors.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">Can I cancel anytime?</div>
+      <div class="faq-a">Yes. There is no long-term commitment. You pay monthly and can stop whenever you want.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div>
+    <div class="section-label reveal">Ready when you are</div>
+    <h2 class="reveal">The first step is always<br><em>the hardest one.</em></h2>
+    <p class="reveal">Write to us. Tell us where you're starting from. We'll make sure the class fits you, not the other way around.</p>
+    <a href="mailto:info@vukojenemanja.com?subject=Tango%20Online%20-%20I%27m%20interested" class="btn-primary reveal">Write to us.</a>
+    <p class="cta-note reveal">No studio. No experience needed. Just show up.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <h3>Art of Connection <em>Vienna</em></h3>
+    <p>Live online tango classes. Every Thursday, 20:00 CET. Open to all levels, from anywhere in the world.</p>
+  </div>
+  <div>
+    <h4>Classes</h4>
+    <ul>
+      <li><a href="#how">Class structure</a></li>
+      <li><a href="#teachers">Teachers</a></li>
+      <li><a href="#offer">Pricing</a></li>
+      <li><a href="mailto:info@vukojenemanja.com?subject=Tango%20Online%20-%20Trial%20Class%20December%2022">Trial class - Dec 22</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="mailto:info@vukojenemanja.com">info@vukojenemanja.com</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Privacy Policy</a></li>
+      <li><a href="agb.html">Terms</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Art of Connection Vienna</p>
+  <p>vukojenemanja.com</p>
+</div>
+
+<script>
+document.body.classList.add('js-loaded');
+
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburgerBtn').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+}
+</script>
+</body>
+</html>

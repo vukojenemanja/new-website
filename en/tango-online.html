@@ -837,6 +837,88 @@ footer a:hover { color: var(--clay); }
   footer { grid-template-columns: 1fr; gap: 32px; padding: 48px 24px; }
   .footer-bottom { flex-direction: column; gap: 8px; padding: 20px 24px; }
 }
+
+/* UPSELL POPUP */
+.upsell-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(61,46,30,0.6);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.upsell-overlay.open { display: flex; }
+.upsell-modal {
+  background: var(--fog);
+  border-radius: 4px;
+  max-width: 520px;
+  width: 100%;
+  padding: 48px 40px;
+  position: relative;
+}
+.upsell-close {
+  position: absolute;
+  top: 20px; right: 24px;
+  background: none; border: none;
+  font-size: 24px; color: var(--bark);
+  cursor: pointer; opacity: 0.5;
+  line-height: 1;
+}
+.upsell-close:hover { opacity: 1; }
+.upsell-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 16px;
+}
+.upsell-modal h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 400;
+  color: var(--bark);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.upsell-modal p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; color: #5a4e43;
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+.upsell-price {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--clay);
+  font-weight: 600;
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
+}
+.upsell-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.upsell-actions .btn-primary {
+  text-align: center;
+  display: block;
+}
+.upsell-no {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: #8a7c71;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+  background: none; border: none; padding: 4px;
+}
+.upsell-no:hover { text-decoration-color: #8a7c71; }
+@media (max-width: 600px) {
+  .upsell-modal { padding: 36px 24px; }
+}
 </style>
 </head>
 <body>
@@ -934,6 +1016,11 @@ footer a:hover { color: var(--clay); }
         <div class="how-step-title">Live feedback</div>
         <p>Throughout the class you receive direct feedback as if you were in the studio. You are not watching. You are dancing.</p>
       </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">04</div>
+        <div class="how-step-title">Musicality</div>
+        <p>We work with the music — not just to it. You learn to listen, interpret, and let the music shape how you move, both alone and with a partner. By the end of the month, you'll have real tools to walk into a milonga and feel at home on the floor.</p>
+      </div>
     </div>
     <div class="how-details reveal">
       <div class="how-detail-item">
@@ -965,7 +1052,7 @@ footer a:hover { color: var(--clay); }
   <div class="extras-inner">
     <div class="section-label reveal">Once a month</div>
     <h3 class="reveal">Special evenings<br><em>for deeper work.</em></h3>
-    <p class="extras-intro reveal">In addition to the weekly Thursday class, each month brings two focused evenings.</p>
+    <p class="extras-intro reveal">In addition to the weekly Tuesday class, each month brings two focused evenings.</p>
     <div class="extras-grid">
       <div class="extras-card reveal">
         <div class="extras-tag">Monthly</div>
@@ -1027,7 +1114,7 @@ footer a:hover { color: var(--clay); }
         <div class="offer-price-now">66<span style="font-size:36px">€</span></div>
         <div class="offer-price-note">per month</div>
       </div>
-      <a href="mailto:info@vukojenemanja.com?subject=Tango%20Online%20-%20Join" class="btn-primary" style="font-size:11px;letter-spacing:2px;">Start your membership</a>
+      <button onclick="openUpsell()" class="btn-primary" style="font-size:11px;letter-spacing:2px;width:100%;cursor:pointer;border:none;">Start your membership</button>
     </div>
     <div class="offer-trial reveal">
       <div class="trial-label">Try it first</div>
@@ -1139,6 +1226,31 @@ function closeMobileMenu() {
   document.getElementById('mobileMenu').classList.remove('open');
   document.getElementById('hamburgerBtn').classList.remove('open');
 }
+
+function openUpsell() {
+  document.getElementById('upsellPopup').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeUpsell() {
+  document.getElementById('upsellPopup').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeUpsell(); });
 </script>
+
+<!-- UPSELL POPUP -->
+<div class="upsell-overlay" id="upsellPopup" onclick="if(event.target===this)closeUpsell()">
+  <div class="upsell-modal">
+    <button class="upsell-close" onclick="closeUpsell()" aria-label="Close">×</button>
+    <div class="upsell-label">One more thing</div>
+    <h3>Add body work &amp; meditation for 22€ more per month</h3>
+    <p>The Akal Community is a monthly group focused on presence, inner movement, and energy flow. Guided meditation, body awareness practices, and tools to help you become more relaxed, grounded, and expressive - in tango and beyond. Many of our students find it makes their dancing richer and more natural.</p>
+    <div class="upsell-price">Tango + Akal Community: 88€/month total</div>
+    <div class="upsell-actions">
+      <a href="mailto:info@vukojenemanja.com?subject=Tango+Online+%2B+Akal+Community" class="btn-primary">Yes, I want both</a>
+      <button class="upsell-no" onclick="window.location.href='mailto:info@vukojenemanja.com?subject=Tango%20Online%20-%20Join';closeUpsell()">No thanks, just tango</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

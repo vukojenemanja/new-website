@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'analytics_storage': 'denied',
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'wait_for_update': 500
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSMHMQD13N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NSMHMQD13N', { 'anonymize_ip': true });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utisci - Nemanja Vukoje</title>
+<meta name="description" content="Prave poruke od ljudi koji su radili sa Nemanjiom. Sesije, casovi, meditacija, Kundalini yoga, Inner Shift metoda.">
+<link rel="canonical" href="https://vukojenemanja.com/srb/utisci.html" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --clay:   #C4A882;
+  --sand:   #E8DDD0;
+  --moss:   #6B7B5E;
+  --bark:   #3D2E1E;
+  --fog:    #F5F1EC;
+  --stone:  #8A8070;
+  --deep:   #1E1712;
+  --accent: #9B6B3A;
+  --warm:   #D4B896;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--fog);
+  color: var(--bark);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10,8,5,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(196,168,130,0.12);
+  transition: background 0.4s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(26,18,8,0.95);
+  padding: 14px 60px;
+  border-bottom: 1px solid rgba(196,168,130,0.2);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--fog);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,241,236,0.8);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--clay); }
+.nav-links a.nav-cta {
+  color: var(--clay) !important;
+  border: 1px solid rgba(196,168,130,0.5);
+  padding: 8px 20px;
+  border-radius: 2px;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.mobile-menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--fog);
+}
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(10,8,5,0.97);
+  z-index: 200;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fog);
+  text-decoration: none;
+}
+.mobile-nav a.mobile-cta {
+  color: var(--clay);
+  border: 1px solid rgba(196,168,130,0.5);
+  padding: 12px 32px;
+}
+.mobile-close {
+  position: absolute;
+  top: 24px; right: 28px;
+  font-size: 28px;
+  color: var(--fog);
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  nav { padding: 18px 24px; }
+  .nav-links { display: none; }
+  .mobile-menu-toggle { display: flex; }
+}
+
+/* HERO */
+.page-hero {
+  padding: 160px 60px 80px;
+  text-align: center;
+  background: var(--deep);
+}
+.page-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 300;
+  color: var(--fog);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.page-hero h1 em {
+  font-style: italic;
+  color: var(--clay);
+}
+.page-hero p {
+  font-size: 16px;
+  color: rgba(245,241,236,0.6);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .page-hero { padding: 130px 24px 60px; }
+}
+
+/* SCREENSHOTS GRID */
+.screenshots-section {
+  padding: 80px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.screenshots-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 48px;
+}
+
+.screenshots-grid {
+  columns: 3;
+  column-gap: 20px;
+}
+
+.screenshot-item {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(61,46,30,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.screenshot-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(61,46,30,0.14);
+}
+.screenshot-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  .screenshots-section { padding: 60px 40px; }
+  .screenshots-grid { columns: 2; }
+}
+
+@media (max-width: 600px) {
+  .screenshots-section { padding: 48px 20px; }
+  .screenshots-grid { columns: 1; }
+}
+
+/* DIVIDER */
+.section-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--clay);
+  margin: 0 auto 48px;
+  opacity: 0.4;
+}
+
+/* CTA */
+.page-cta {
+  background: var(--deep);
+  padding: 80px 60px;
+  text-align: center;
+}
+.page-cta h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--fog);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.page-cta h2 em { font-style: italic; color: var(--clay); }
+.page-cta p {
+  font-size: 15px;
+  color: rgba(245,241,236,0.6);
+  margin-bottom: 36px;
+}
+.btn-primary {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bark);
+  background: var(--clay);
+  padding: 14px 36px;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-primary:hover {
+  background: var(--warm);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .page-cta { padding: 60px 24px; }
+}
+
+/* FOOTER */
+footer {
+  background: var(--deep);
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  border-top: 1px solid rgba(196,168,130,0.1);
+}
+.footer-brand h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--fog);
+  margin-bottom: 12px;
+}
+.footer-brand h3 em { font-style: italic; color: var(--clay); }
+.footer-brand p { font-size: 13px; color: var(--stone); line-height: 1.6; }
+footer h4 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--clay); margin-bottom: 16px; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { font-size: 13px; color: var(--stone); text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--fog); }
+.footer-contact p { font-size: 13px; color: var(--stone); line-height: 1.8; }
+.footer-contact a { color: var(--stone); text-decoration: none; }
+.footer-contact a:hover { color: var(--clay); }
+.footer-bottom {
+  background: var(--deep);
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(196,168,130,0.06);
+}
+.footer-bottom p { font-size: 12px; color: rgba(245,241,236,0.25); letter-spacing: 0.5px; }
+
+@media (max-width: 768px) {
+  footer { grid-template-columns: 1fr; padding: 48px 24px; gap: 36px; }
+  .footer-bottom { flex-direction: column; gap: 8px; padding: 16px 24px; }
+}
+
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">Nemanja Vukoje</a>
+  <ul class="nav-links">
+    <li><a href="o-meni.html">O meni</a></li>
+    <li><a href="akal.html">Akal zajednica</a></li>
+    <li><a href="individual.html">Individualni rad</a></li>
+    <li><a href="utisci.html">Utisci</a></li>
+    <li><a href="index.html#booking" class="nav-cta">Kontaktiraj me</a></li>
+  </ul>
+  <div class="mobile-menu-toggle" onclick="openMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileMenu()">×</button>
+  <a href="o-meni.html" onclick="closeMobileMenu()">O meni</a>
+  <a href="akal.html" onclick="closeMobileMenu()">Akal zajednica</a>
+  <a href="individual.html" onclick="closeMobileMenu()">Individualni rad</a>
+  <a href="utisci.html" onclick="closeMobileMenu()">Utisci</a>
+  <a href="index.html#booking" class="mobile-cta" onclick="closeMobileMenu()">Kontaktiraj me</a>
+</div>
+
+<section class="page-hero">
+  <h1>Šta kažu<br><em>ljudi koji su radili sa mnom</em></h1>
+  <p>Prave poruke, nepromenjene - tacno onako kako su poslate.</p>
+</section>
+
+<div class="screenshots-section">
+  <h2>Poruke klijenata</h2>
+  <div class="section-divider"></div>
+  <div class="screenshots-grid">
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_9274 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_8552.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_9617 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_9987.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_8622.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_9938.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_8553 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_1646.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_5260 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_5261 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_8018 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_1172.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_9272 3.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_9273 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_7110.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_3526 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_3525 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_2809 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_4395.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_8951.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_9176.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_8947.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_8948.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_0631.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_0176.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_0177.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_0373.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_5258 2.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_8950.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_1045.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+    <div class="screenshot-item">
+      <img src="../assets/images/feedback/IMG_0143.jpg" alt="Utisak klijenta" loading="lazy">
+    </div>
+
+  </div>
+</div>
+
+<section class="page-cta">
+  <h2>Spreman/na za<br><em>svoju promenu?</em></h2>
+  <p>Zakazite sesiju ili se pridruzite Akal zajednici.</p>
+  <a href="index.html#booking" class="btn-primary">Kontaktiraj me</a>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <h3>Nemanja Vukoje<br><em>Inner Shift metoda</em></h3>
+    <p>Oslobodi emotivne blokade, ponovo se povezi sa svojom energijom i vrati se zivotu koji se oseca potpuno zivo.</p>
+  </div>
+  <div>
+    <h4>Stranice</h4>
+    <ul class="footer-links">
+      <li><a href="individual.html">Inner Shift metoda</a></li>
+      <li><a href="aura-tretman.html">Tretman aure</a></li>
+      <li><a href="licna-mapa.html">Licna mapa</a></li>
+      <li><a href="akal.html">Akal zajednica</a></li>
+      <li><a href="utisci.html">Utisci</a></li>
+      <li><a href="index.html#booking">Kontaktiraj me</a></li>
+      <li><a href="agb.html">Uslovi koristenja</a></li>
+      <li><a href="datenschutz.html">Privatnost</a></li>
+      <li><a href="impressum.html">Impresum</a></li>
+      <li><a href="#" onclick="nvShowNewsletter();return false;">Newsletter</a></li>
+    </ul>
+  </div>
+  <div class="footer-contact">
+    <h4>Kontakt</h4>
+    <p>
+      info@vukojenemanja.com<br><br>
+      <a href="https://instagram.com/vukoje.nemanja.world">@vukoje.nemanja.world</a>
+    </p>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Nemanja Vukoje - vukojenemanja.com</p>
+  <p>Sve sesije online - Svuda u svetu</p>
+</div>
+<div style="background:var(--deep);padding:12px 60px;border-top:1px solid rgba(196,168,130,0.06);text-align:center;">
+  <p style="font-size:11px;color:rgba(245,241,236,0.25);letter-spacing:0.3px;">Ponudeni kursevi i dogadjaji su organizovani i vodjeni kroz udruzenje The Art of Connection Vienna, ZVR: 1492801630.</p>
+</div>
+
+<script>
+window.addEventListener('scroll', function() {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+function openMobileMenu() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileMenu() { document.getElementById('mobileNav').classList.remove('open'); }
+</script>
+<script src="../cookie-banner.js"></script>
+</body>
+</html>

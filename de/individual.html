@@ -372,7 +372,7 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 
 /* ── METHOD SECTION ── */
 .method {
-  background: var(--deep);
+  background: var(--fog);
   padding: 120px 60px;
   position: relative;
   overflow: hidden;
@@ -640,85 +640,22 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 .offer-cta:hover { border-color: currentColor; }
 
 /* ── TESTIMONIALS ── */
-.testimonials {
-  background: var(--deep);
-  padding: 120px 60px;
-  position: relative;
-  overflow: hidden;
-}
-
-.testimonials::before {
-  content: '"';
-  position: absolute;
-  top: -40px; left: 40px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 400px;
-  color: rgba(196,168,130,0.04);
-  line-height: 1;
-  pointer-events: none;
-}
-
-.testimonials-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.testimonials h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(36px, 4vw, 52px);
-  font-weight: 300;
-  color: var(--sand);
-  margin-bottom: 64px;
-  max-width: 500px;
-}
-
+.testimonials { background: var(--deep); padding: 100px 60px; text-align: center; }
+.testimonials-inner { max-width: 900px; margin: 0 auto; }
+.testimonials h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 3.5vw, 48px); font-weight: 300; color: var(--sand); margin-bottom: 16px; }
 .testimonials h2 em { font-style: italic; color: var(--clay); }
-
-.testi-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-}
-
-.testi-card {
-  background: rgba(255,255,255,0.03);
-  padding: 40px 32px;
-  border-top: 2px solid rgba(196,168,130,0.2);
-  transition: border-color 0.3s;
-}
-
-.testi-card:hover { border-color: var(--clay); }
-
-.testi-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  font-weight: 300;
-  font-style: italic;
-  color: rgba(232,221,208,0.85);
-  line-height: 1.6;
-  margin-bottom: 28px;
-}
-
-.testi-author {
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--clay);
-}
-
-.testi-source {
-  font-size: 11px;
-  color: var(--stone);
-  margin-top: 4px;
-}
-
-.testi-featured {
-  background: rgba(196,168,130,0.07);
-  border-color: var(--clay);
-  grid-column: span 2;
-}
-
-.testi-featured .testi-text { font-size: 26px; }
+.testimonials > .testimonials-inner > p { font-size: 13px; color: var(--stone); margin-bottom: 56px; letter-spacing: 0.3px; }
+.slideshow-wrap { position: relative; overflow: hidden; }
+.slideshow-track { display: flex; gap: 20px; transition: transform 0.5s ease; will-change: transform; }
+.slide { flex: 0 0 calc((100% - 40px) / 3); border-radius: 4px; overflow: hidden; }
+.slide img { width: 100%; height: auto; display: block; }
+.slideshow-nav { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 40px; }
+.slide-btn { background: none; border: 1px solid rgba(196,168,130,0.3); color: var(--clay); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, background 0.3s; }
+.slide-btn:hover { border-color: var(--clay); background: rgba(196,168,130,0.1); }
+.slide-dots { display: flex; gap: 8px; }
+.slide-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(196,168,130,0.25); border: none; cursor: pointer; padding: 0; transition: background 0.3s; }
+.slide-dot.active { background: var(--clay); }
+.slideshow-cta { margin-top: 48px; }
 
 /* ── CTA ── */
 .cta-section {
@@ -970,7 +907,7 @@ footer ul a:hover { color: var(--clay); }
 /* ════════════════════════════════════════
    ARC OF CHANGE
    ════════════════════════════════════════ */
-.arc-of-change { background: var(--fog); padding: 120px 60px; }
+.arc-of-change { background: var(--sand); padding: 120px 60px; }
 .arc-inner { max-width: 1100px; margin: 0 auto; }
 .arc-header { max-width: 660px; margin-bottom: 80px; }
 .arc-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 3.5vw, 48px); font-weight: 300; line-height: 1.15; color: var(--bark); margin-bottom: 20px; text-wrap: balance; }
@@ -1373,48 +1310,36 @@ footer ul a:hover { color: var(--clay); }
 <!-- TESTIMONIALS -->
 <section class="testimonials">
   <div class="testimonials-inner">
-    <h2 class="reveal"><!--CMS:testi_h2-->Was Menschen sagen<br><em>nach den Sessions.</em><!--/CMS--></h2>
-    <div class="testi-grid">
-      <div class="testi-card testi-featured reveal">
-        <p class="testi-text"><!--CMS:t1_text-->„So eine Leichtigkeit in meiner Brust und meinem Körper nach nur einer Session. Das ist unglaublich."<!--/CMS--></p>
-        <div class="testi-author"><!--CMS:t1_author-->Bojana K., Belgrad<!--/CMS--></div>
-        <div class="testi-source"><!--CMS:t1_source-->Nach der ersten Inner Shift Session<!--/CMS--></div>
+    <h2 class="reveal">Was Menschen sagen<br><em>nach den Sessions.</em></h2>
+    <p class="reveal">Echte Nachrichten, unverändert - genau so, wie sie geschickt wurden.</p>
+    <div class="slideshow-wrap reveal">
+      <div class="slideshow-track" id="slideshowTrack">
+        <div class="slide"><img src="../assets/images/feedback/IMG_9274 2.jpg" alt="Klienten-Feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_8552.jpg" alt="Klienten-Feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_9617 2.jpg" alt="Klienten-Feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_9987.jpg" alt="Klienten-Feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_8622.jpg" alt="Klienten-Feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_9938.jpg" alt="Klienten-Feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_8553 2.jpg" alt="Klienten-Feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_1646.jpg" alt="Klienten-Feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_5260 2.jpg" alt="Klienten-Feedback" loading="lazy"></div>
       </div>
-      <div class="testi-card reveal">
-        <p class="testi-text"><!--CMS:t2_text-->„Meine Angst vor dem Marathon ist verschwunden. Ich habe stark beendet. Ich spüre, dass ich kein Bedürfnis mehr habe, mich zu beweisen. Meine Energie war jene Tage unglaublich."<!--/CMS--></p>
-        <div class="testi-author"><!--CMS:t2_author-->Sarah M., Toronto<!--/CMS--></div>
-        <div class="testi-source"><!--CMS:t2_source-->Nach Inner Shift Sessions<!--/CMS--></div>
+      <div class="slideshow-nav">
+        <button class="slide-btn" id="slidePrev" aria-label="Zurück">&#8592;</button>
+        <div class="slide-dots" id="slideDots"></div>
+        <button class="slide-btn" id="slideNext" aria-label="Weiter">&#8594;</button>
       </div>
-      <div class="testi-card reveal">
-        <p class="testi-text"><!--CMS:t3_text-->„40 Tage Meditation und Kundalini Yoga haben mir mehr gebracht als Jahre der Therapie."<!--/CMS--></p>
-        <div class="testi-author"><!--CMS:t3_author-->Marija T., Wien<!--/CMS--></div>
-        <div class="testi-source"><!--CMS:t3_source-->40-Tage-Challenge<!--/CMS--></div>
-      </div>
-      <div class="testi-card reveal">
-        <p class="testi-text"><!--CMS:t4_text-->„Durch deine Sessions ist mein Bauchgefühl stärker geworden und ich spüre wirklich, dass es mich führt. Ich bin intuitiver geworden, wo ich hingehöre und welche Entscheidungen ich treffe."<!--/CMS--></p>
-        <div class="testi-author"><!--CMS:t4_author-->Elena R., Berlin<!--/CMS--></div>
-        <div class="testi-source"><!--CMS:t4_source-->Nach laufenden Sessions<!--/CMS--></div>
-      </div>
-      <div class="testi-card reveal">
-        <p class="testi-text"><!--CMS:t5_text-->„Ich habe Frieden, den ich sehr lange nicht gespürt habe. Ich hatte nicht erkannt, wie getrennt von mir selbst ich geworden war. Etwas hat sich geöffnet - und es ist noch da."<!--/CMS--></p>
-        <div class="testi-author"><!--CMS:t5_author-->Nina P., Buenos Aires<!--/CMS--></div>
-        <div class="testi-source"><!--CMS:t5_source-->Nach Inner Shift Sessions<!--/CMS--></div>
-      </div>
-      <div class="testi-card reveal">
-        <p class="testi-text"><!--CMS:t6_text-->„Ich konnte endlich der Person vergeben, die mir Schmerz zugefügt hat - ich spürte, wie viel Unruhe das in mir erzeugte. Die Transformation geschah wirklich einfach. Danke!"<!--/CMS--></p>
-        <div class="testi-author"><!--CMS:t6_author-->Thomas K., Wien<!--/CMS--></div>
-        <div class="testi-source"><!--CMS:t6_source-->Nach Inner Shift Sessions<!--/CMS--></div>
-      </div>
+    </div>
+    <div class="slideshow-cta reveal">
+      <a href="utisci.html" class="btn-primary">Alle Erfahrungen ansehen →</a>
     </div>
   </div>
 </section>
 
 <!-- FINAL CTA -->
 <section class="cta-section">
-  <h2 class="reveal"><!--CMS:cta_h2-->Nicht sicher, wo du anfangen sollst?<br><em>Melde dich.</em><!--/CMS--></h2>
-  <p class="reveal"><!--CMS:cta_body-->Wir reden darüber, wo du gerade bist und wie deine Situation ist, und gemeinsam finden wir den richtigen ersten Schritt. Es gibt keinen falschen Ort, um zu beginnen - nur den Schritt, den du noch nicht gemacht hast.<!--/CMS--></p>
-  <a href="mailto:info@vukojenemanja.com?subject=Inner%20Shift%20-%20Ich%20m%C3%B6chte%20beginnen" class="btn-primary reveal"><!--CMS:cta_btn-->Nachricht senden<!--/CMS--></a>
-  <p class="cta-note reveal"><!--CMS:cta_note-->Sessions sind online · Englisch, Deutsch und Serbisch · Weltweit<!--/CMS--></p>
+  <h2 class="reveal">Nicht sicher, wo du anfangen sollst?<br><em>Melde dich.</em></h2>
+  <a href="mailto:info@vukojenemanja.com?subject=Inner%20Shift%20-%20Ich%20m%C3%B6chte%20beginnen" class="btn-primary reveal">Nachricht senden</a>
 </section>
 
 <!-- FOOTER -->
@@ -1759,5 +1684,36 @@ renderArc();
 })();
 </script>
 <script src="../cookie-banner.js"></script>
+<script>
+(function() {
+  const track = document.getElementById('slideshowTrack');
+  if (!track) return;
+  const slides = Array.from(track.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('slideDots');
+  const perPage = window.innerWidth <= 768 ? 1 : 3;
+  const total = Math.ceil(slides.length / perPage);
+  let current = 0;
+
+  const dots = Array.from({length: total}, (_, i) => {
+    const d = document.createElement('button');
+    d.className = 'slide-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+    return d;
+  });
+
+  function goTo(idx) {
+    current = (idx + total) % total;
+    const slideW = slides[0].offsetWidth;
+    const gap = 20;
+    track.style.transform = `translateX(-${current * perPage * (slideW + gap)}px)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('slidePrev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('slideNext').addEventListener('click', () => goTo(current + 1));
+  setInterval(() => goTo(current + 1), 4000);
+})();
+</script>
 </body>
 </html>

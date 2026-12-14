@@ -141,7 +141,7 @@ nav.scrolled { background: rgba(26,18,8,0.95); padding: 14px 60px; border-bottom
 .about-me-closing { font-family: 'Cormorant Garamond', serif !important; font-size: 21px !important; font-style: italic; color: var(--bark) !important; }
 
 /* ── METHOD ── */
-.method { background: var(--deep); padding: 120px 60px; position: relative; overflow: hidden; }
+.method { background: var(--fog); padding: 120px 60px; position: relative; overflow: hidden; }
 .method::before { content: ''; position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(196,168,130,0.04) 0%, transparent 70%); pointer-events: none; }
 .method-inner { max-width: 1100px; margin: 0 auto; }
 .method-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 80px; align-items: end; }
@@ -161,7 +161,7 @@ nav.scrolled { background: rgba(26,18,8,0.95); padding: 14px 60px; border-bottom
    ── ARC OF CHANGE (NEW SECTION) ──
    ════════════════════════════════════════ */
 .arc-of-change {
-  background: var(--fog);
+  background: var(--sand);
   padding: 120px 60px;
 }
 
@@ -466,11 +466,22 @@ nav.scrolled { background: rgba(26,18,8,0.95); padding: 14px 60px; border-bottom
 .offer-cta:hover { border-color: currentColor; }
 
 /* ── TESTIMONIALS ── */
-.testimonials { background: var(--deep); padding: 120px 60px; position: relative; overflow: hidden; }
-.testimonials::before { content: '"'; position: absolute; top: -40px; left: 40px; font-family: 'Cormorant Garamond', serif; font-size: 400px; color: rgba(196,168,130,0.04); line-height: 1; pointer-events: none; }
-.testimonials-inner { max-width: 1100px; margin: 0 auto; }
-.testimonials h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 3.5vw, 48px); font-weight: 300; color: var(--sand); margin-bottom: 64px; max-width: 500px; }
+.testimonials { background: var(--deep); padding: 100px 60px; text-align: center; }
+.testimonials-inner { max-width: 900px; margin: 0 auto; }
+.testimonials h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 3.5vw, 48px); font-weight: 300; color: var(--sand); margin-bottom: 16px; }
 .testimonials h2 em { font-style: italic; color: var(--clay); }
+.testimonials > .testimonials-inner > p { font-size: 13px; color: var(--stone); margin-bottom: 56px; letter-spacing: 0.3px; }
+.slideshow-wrap { position: relative; overflow: hidden; }
+.slideshow-track { display: flex; gap: 20px; transition: transform 0.5s ease; will-change: transform; }
+.slide { flex: 0 0 calc((100% - 40px) / 3); border-radius: 4px; overflow: hidden; }
+.slide img { width: 100%; height: auto; display: block; }
+.slideshow-nav { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 40px; }
+.slide-btn { background: none; border: 1px solid rgba(196,168,130,0.3); color: var(--clay); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, background 0.3s; }
+.slide-btn:hover { border-color: var(--clay); background: rgba(196,168,130,0.1); }
+.slide-dots { display: flex; gap: 8px; }
+.slide-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(196,168,130,0.25); border: none; cursor: pointer; padding: 0; transition: background 0.3s; }
+.slide-dot.active { background: var(--clay); }
+.slideshow-cta { margin-top: 48px; }
 .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
 .testi-card { background: rgba(255,255,255,0.03); padding: 40px 32px; border-top: 2px solid rgba(196,168,130,0.2); transition: border-color 0.3s; }
 .testi-card:hover { border-color: var(--clay); }
@@ -859,32 +870,27 @@ footer ul a:hover { color: var(--clay); }
 <section class="testimonials">
   <div class="testimonials-inner">
     <h2 class="reveal">What people say<br><em>after the sessions.</em></h2>
-    <div class="testi-grid">
-      <div class="testi-card testi-featured reveal">
-        <p class="testi-text">"Such lightness in my chest and body after just one session. This is incredible."</p>
-        <div class="testi-author">Bojana K., Belgrade</div>
-        <div class="testi-source">After first Inner Shift session</div>
+    <p class="reveal">Real messages, unchanged - exactly as they were sent.</p>
+    <div class="slideshow-wrap reveal">
+      <div class="slideshow-track" id="slideshowTrack">
+        <div class="slide"><img src="../assets/images/feedback/IMG_9274 2.jpg" alt="Client feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_8552.jpg" alt="Client feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_9617 2.jpg" alt="Client feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_9987.jpg" alt="Client feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_8622.jpg" alt="Client feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_9938.jpg" alt="Client feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_8553 2.jpg" alt="Client feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_1646.jpg" alt="Client feedback" loading="lazy"></div>
+        <div class="slide"><img src="../assets/images/feedback/IMG_5260 2.jpg" alt="Client feedback" loading="lazy"></div>
       </div>
-      <div class="testi-card reveal">
-        <p class="testi-text">"My fear of the marathon disappeared. I finished strong. I feel I have no need to prove myself."</p>
-        <div class="testi-author">Sarah M., Toronto</div>
-        <div class="testi-source">After Inner Shift sessions</div>
+      <div class="slideshow-nav">
+        <button class="slide-btn" id="slidePrev" aria-label="Previous">&#8592;</button>
+        <div class="slide-dots" id="slideDots"></div>
+        <button class="slide-btn" id="slideNext" aria-label="Next">&#8594;</button>
       </div>
-      <div class="testi-card reveal">
-        <p class="testi-text">"I have peace that I haven't felt in a very long time. Something opened - and it is still there."</p>
-        <div class="testi-author">Nina P., Buenos Aires</div>
-        <div class="testi-source">After Inner Shift sessions</div>
-      </div>
-      <div class="testi-card reveal">
-        <p class="testi-text">"Through your sessions my gut feeling has strengthened and truly guides me now."</p>
-        <div class="testi-author">Elena R., Berlin</div>
-        <div class="testi-source">After ongoing sessions</div>
-      </div>
-      <div class="testi-card reveal">
-        <p class="testi-text">"I was finally able to forgive the person who hurt me. The transformation happened really simply."</p>
-        <div class="testi-author">Thomas K., Vienna</div>
-        <div class="testi-source">After Inner Shift sessions</div>
-      </div>
+    </div>
+    <div class="slideshow-cta reveal">
+      <a href="utisci.html" class="btn-primary">See all testimonials →</a>
     </div>
   </div>
 </section>
@@ -892,9 +898,7 @@ footer ul a:hover { color: var(--clay); }
 <!-- CTA -->
 <section class="cta-section">
   <h2 class="reveal">Not sure where to begin?<br><em>Reach out to me.</em></h2>
-  <p class="reveal">We'll talk about where you are right now, and together we'll find the right first step. There is no wrong place to begin - only the step you haven't taken yet.</p>
   <a href="mailto:info@vukojenemanja.com?subject=Inner%20Shift%20-%20I%20want%20to%20start" class="btn-primary reveal">Send a message</a>
-  <p class="cta-note reveal">Sessions are online · English, German and Serbian · Worldwide</p>
 </section>
 
 <!-- FOOTER -->
@@ -1292,5 +1296,36 @@ renderArc();
 })();
 </script>
 <script src="../cookie-banner.js"></script>
+<script>
+(function() {
+  const track = document.getElementById('slideshowTrack');
+  if (!track) return;
+  const slides = Array.from(track.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('slideDots');
+  const perPage = window.innerWidth <= 768 ? 1 : 3;
+  const total = Math.ceil(slides.length / perPage);
+  let current = 0;
+
+  const dots = Array.from({length: total}, (_, i) => {
+    const d = document.createElement('button');
+    d.className = 'slide-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+    return d;
+  });
+
+  function goTo(idx) {
+    current = (idx + total) % total;
+    const slideW = slides[0].offsetWidth;
+    const gap = 20;
+    track.style.transform = `translateX(-${current * perPage * (slideW + gap)}px)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('slidePrev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('slideNext').addEventListener('click', () => goTo(current + 1));
+  setInterval(() => goTo(current + 1), 4000);
+})();
+</script>
 </body>
 </html>

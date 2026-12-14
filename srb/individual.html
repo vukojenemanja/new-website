@@ -636,6 +636,78 @@ footer ul a:hover { color: var(--clay); }
 </section>
 
 
+<!-- RECOGNITION -->
+<section class="recognition">
+  <div class="recognition-inner">
+    <div>
+      <div class="section-label reveal">Za koga je ovo</div>
+      <h2 class="reveal">Pokušavao/la si i razumeš zašto se tako osećaš.<br><em>Ali ništa se i dalje nije promenilo.</em></h2>
+      <p class="reveal">Čitao/la si knjige. Radio/la si na sebi. Možda si bio/la kod terapeuta. A ipak je ista težina tu. Isti strah. Isti obrazac koji se stalno ponavlja.</p>
+      <p class="reveal">To nije neuspeh uzrokovan manjom željom ili razumevanjem. Razlog je što ono što nas zadržava nekada ne živi u umu. Živi dublje - u telu, u energetskom polju, na mestima koja samo racionalno shvatanje ne može da dosegne.</p>
+    </div>
+    <div>
+      <ul class="pain-list">
+        <li class="reveal">Postoji težina u grudima koja te prati svuda. Naučio/la si da se nosiš sa njom, ali nikada zaista ne odlazi.</li>
+        <li class="reveal">Razumeš svoje obrasce. Možeš da ih imenuješ, pratiš, objasniš. A ipak ih ponovo živiš i teško ti je da ih promeniš.</li>
+        <li class="reveal">Strah te sprečava da ideš napred - strah od neuspeha, od osude, od toga da budeš zaista viđen/a. Znaš šta hoćeš. Ne možeš da se nateraš da kreneš ka tome.</li>
+        <li class="reveal">Život izgleda dobro spolja. Iznutra je nešto prazno. Ne možeš to nikom da objasniš jer na papiru sve je u redu.</li>
+        <li class="reveal">Osećaš se emocionalno iscrpljeno. Ne od previše rada - već od toga što previše i predugo nosiš, bez podrške.</li>
+      </ul>
+      <p class="reveal" style="margin-top:32px;">Ništa od toga nije ko si ti zapravo. To je ono što se veoma dugo stvaralo i taložilo, i sada je tvoj teret.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARC OF CHANGE -->
+<section class="arc-of-change" id="arc">
+  <div class="arc-inner">
+
+    <div class="arc-header reveal">
+      <div class="section-label">Proces promene</div>
+      <h2>Pet stanja ovog procesa.<br><em>Gde se sada nalaziš.</em></h2>
+      <p class="arc-intro">Većina ljudi dolazi negde između stanja 1 i 2. Svaka sesija te pomera napred kroz ovaj proces. Klikni na bilo koje stanje da vidiš kako se zaista oseća - u telu, umu i emocijama.</p>
+    </div>
+
+    <!-- Stage selector -->
+    <div class="arc-stages-wrap reveal">
+      <div class="arc-rail"><div class="arc-rail-fill" id="arcRailFill"></div></div>
+      <div class="arc-stages" id="arcStages" role="tablist" aria-label="Faze promene"></div>
+    </div>
+
+    <!-- Detail panel -->
+    <div class="arc-detail reveal" id="arcDetail" role="tabpanel">
+      <div class="arc-detail-inner">
+        <div class="arc-detail-quote" id="arcQuote"></div>
+        <div class="arc-detail-cols">
+          <div class="arc-detail-col">
+            <h4>Telo</h4>
+            <p id="arcBody"></p>
+          </div>
+          <div class="arc-detail-col">
+            <h4>Um</h4>
+            <p id="arcMind"></p>
+          </div>
+          <div class="arc-detail-col">
+            <h4>Emocije</h4>
+            <p id="arcEmotions"></p>
+          </div>
+        </div>
+        <div class="arc-key">
+          <div class="arc-key-label">Šta ovo znači</div>
+          <p id="arcKey"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Package bridge -->
+    <div class="arc-bridge reveal">
+      <div class="arc-bridge-label">Koliko stanja pokriva svaki program</div>
+      <div class="arc-pkg-rows" id="arcPkgRows"></div>
+    </div>
+
+  </div>
+</section>
+
 <!-- METHOD -->
 <section class="method" id="method">
   <div class="method-inner">
@@ -683,97 +755,6 @@ footer ul a:hover { color: var(--clay); }
   </div>
 </section>
 
-<!-- ARC OF CHANGE -->
-<section class="arc-of-change" id="arc">
-  <div class="arc-inner">
-
-    <div class="arc-header reveal">
-      <div class="section-label">Proces promene</div>
-      <h2>Pet koraka ovog procesa.<br><em>Gde se sada nalaziš.</em></h2>
-      <p class="arc-intro">Većina ljudi dolazi negde između koraka 1 i 2. Svaka sesija te pomera napred kroz ovaj proces. Klikni na bilo koji korak da vidiš kako se zaista oseća - u telu, umu i emocijama.</p>
-    </div>
-
-    <!-- Stage selector -->
-    <div class="arc-stages-wrap reveal">
-      <div class="arc-rail"><div class="arc-rail-fill" id="arcRailFill"></div></div>
-      <div class="arc-stages" id="arcStages" role="tablist" aria-label="Faze promene"></div>
-    </div>
-
-    <!-- Detail panel -->
-    <div class="arc-detail reveal" id="arcDetail" role="tabpanel">
-      <div class="arc-detail-inner">
-        <div class="arc-detail-quote" id="arcQuote"></div>
-        <div class="arc-detail-cols">
-          <div class="arc-detail-col">
-            <h4>Telo</h4>
-            <p id="arcBody"></p>
-          </div>
-          <div class="arc-detail-col">
-            <h4>Um</h4>
-            <p id="arcMind"></p>
-          </div>
-          <div class="arc-detail-col">
-            <h4>Emocije</h4>
-            <p id="arcEmotions"></p>
-          </div>
-        </div>
-        <div class="arc-key">
-          <div class="arc-key-label">Šta ovo znači</div>
-          <p id="arcKey"></p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Package bridge -->
-    <div class="arc-bridge reveal">
-      <div class="arc-bridge-label">Koliko koraka pokriva svaki program</div>
-      <div class="arc-pkg-rows" id="arcPkgRows"></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- RECOGNITION -->
-<section class="recognition">
-  <div class="recognition-inner">
-    <div>
-      <div class="section-label reveal">Za koga je ovo</div>
-      <h2 class="reveal">Pokušavao/la si i razumeš zašto se tako osećaš.<br><em>Ali ništa se i dalje nije promenilo.</em></h2>
-      <p class="reveal">Čitao/la si knjige. Radio/la si na sebi. Možda si bio/la kod terapeuta. A ipak je ista težina tu. Isti strah. Isti obrazac koji se stalno ponavlja.</p>
-      <p class="reveal">To nije neuspeh uzrokovan manjom željom ili razumevanjem. Razlog je što ono što nas zadržava nekada ne živi u umu. Živi dublje - u telu, u energetskom polju, na mestima koja samo racionalno shvatanje ne može da dosegne.</p>
-    </div>
-    <div>
-      <ul class="pain-list">
-        <li class="reveal">Postoji težina u grudima koja te prati svuda. Naučio/la si da se nosiš sa njom, ali nikada zaista ne odlazi.</li>
-        <li class="reveal">Razumeš svoje obrasce. Možeš da ih imenuješ, pratiš, objasniš. A ipak ih ponovo živiš i teško ti je da ih promeniš.</li>
-        <li class="reveal">Strah te sprečava da ideš napred - strah od neuspeha, od osude, od toga da budeš zaista viđen/a. Znaš šta hoćeš. Ne možeš da se nateraš da kreneš ka tome.</li>
-        <li class="reveal">Život izgleda dobro spolja. Iznutra je nešto prazno. Ne možeš to nikom da objasniš jer na papiru sve je u redu.</li>
-        <li class="reveal">Osećaš se emocionalno iscrpljeno. Ne od previše rada - već od toga što previše i predugo nosiš, bez podrške.</li>
-      </ul>
-      <p class="reveal" style="margin-top:32px;">Ništa od toga nije ko si ti zapravo. To je ono što se veoma dugo stvaralo i taložilo, i sada je tvoj teret.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about-me">
-  <div class="about-me-inner">
-    <div class="section-label reveal">Ko stoji iza ove metode</div>
-    <div class="about-me-grid">
-      <div class="about-me-photo reveal">
-        <img src="../assets/images/index-13193d019fa51249.jpg" alt="Nemanja Vukoje" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;">
-      </div>
-      <div class="about-me-right">
-        <h2 class="reveal">Nemanja Vukoje<em>Nisam želeo da biram između uspeha i onoga što me ispunjava.</em></h2>
-        <p class="reveal">Godinama sam gradio karijeru u IT-u, dok sam paralelno istraživao jogu, meditaciju, ples i energetski rad. Dugo sam imao osećaj da moram da biram između svoje racionalne i duhovne strane, između poslovnog uspeha i onoga što me zaista ispunjava.</p>
-        <p class="reveal">Kroz više od deset godina rada na sebi i šest godina rada sa ljudima shvatio sam da jedno ne isključuje drugo. Ne moramo da se odričemo delova sebe da bismo izgradili život koji želimo.</p>
-        <p class="reveal">Danas u svom radu povezujem strukturiran coaching, vežbe za definisanje vrednosti i ciljeva sa energetskim tehnikama, meditacijom i radom sa telom. Pomažem ljudima da prepoznaju obrasce koji ih zadržavaju, rade na unutrašnjim blokadama i naprave konkretne korake ka životu u kojem ima više prostora za ono što im je zaista važno.</p>
-        <a href="o-meni.html" class="btn-ghost reveal" style="margin-top:12px;">Pročitaj moju priču</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- WHY IT WORKS -->
 <section class="why-works">
   <div class="why-works-inner">
@@ -789,6 +770,15 @@ footer ul a:hover { color: var(--clay); }
         <p class="why-works-closing reveal">To je iskustvo koje ljudi nose iz Inner Shift sesija.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <h2 class="reveal">Šta ljudi kažu<br><em>posle sesija.</em></h2>
+    <p class="reveal" style="font-size:15px;color:var(--stone);line-height:1.8;max-width:560px;margin:0 auto 48px;">Prave poruke, nepromenjene - tačno onako kako su poslate.</p>
+    <a href="utisci.html" class="btn-primary reveal">Pogledaj utiske →</a>
   </div>
 </section>
 
@@ -867,35 +857,20 @@ footer ul a:hover { color: var(--clay); }
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="testimonials">
-  <div class="testimonials-inner">
-    <h2 class="reveal">Šta ljudi kažu<br><em>posle sesija.</em></h2>
-    <div class="testi-grid">
-      <div class="testi-card testi-featured reveal">
-        <p class="testi-text">„Takva lakoća u grudima i telu posle samo jedne sesije. Ovo je neverovatno."</p>
-        <div class="testi-author">Bojana K., Beograd</div>
-        <div class="testi-source">Posle prve Inner Shift sesije</div>
+<!-- ABOUT -->
+<section class="about-me">
+  <div class="about-me-inner">
+    <div class="section-label reveal">Ko stoji iza ove metode</div>
+    <div class="about-me-grid">
+      <div class="about-me-photo reveal">
+        <img src="../assets/images/index-13193d019fa51249.jpg" alt="Nemanja Vukoje" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;">
       </div>
-      <div class="testi-card reveal">
-        <p class="testi-text">„Moj strah od maratona je nestao. Završio sam snažno. Osećam da nemam potrebu da se dokazujem."</p>
-        <div class="testi-author">Sarah M., Toronto</div>
-        <div class="testi-source">Posle Inner Shift sesija</div>
-      </div>
-      <div class="testi-card reveal">
-        <p class="testi-text">„Imam mir koji jako dugo nisam osetila. Nešto se otvorilo - i još uvek je tu."</p>
-        <div class="testi-author">Nina P., Buenos Aires</div>
-        <div class="testi-source">Posle Inner Shift sesija</div>
-      </div>
-      <div class="testi-card reveal">
-        <p class="testi-text">„Kroz tvoje sesije moj osećaj iz stomaka je ojačao i stvarno osećam da me vodi."</p>
-        <div class="testi-author">Elena R., Berlin</div>
-        <div class="testi-source">Posle tekućih sesija</div>
-      </div>
-      <div class="testi-card reveal">
-        <p class="testi-text">„Mogao sam konačno da oprostim onome ko mi je naneo bol. Transformacija se dogodila stvarno jednostavno."</p>
-        <div class="testi-author">Thomas K., Beč</div>
-        <div class="testi-source">Posle Inner Shift sesija</div>
+      <div class="about-me-right">
+        <h2 class="reveal">Nemanja Vukoje<em>Nisam želeo da biram između uspeha i onoga što me ispunjava.</em></h2>
+        <p class="reveal">Godinama sam gradio karijeru u IT-u, dok sam paralelno istraživao jogu, meditaciju, ples i energetski rad. Dugo sam imao osećaj da moram da biram između svoje racionalne i duhovne strane, između poslovnog uspeha i onoga što me zaista ispunjava.</p>
+        <p class="reveal">Kroz više od deset godina rada na sebi i šest godina rada sa ljudima shvatio sam da jedno ne isključuje drugo. Ne moramo da se odričemo delova sebe da bismo izgradili život koji želimo.</p>
+        <p class="reveal">Danas u svom radu povezujem strukturiran coaching, vežbe za definisanje vrednosti i ciljeva sa energetskim tehnikama, meditacijom i radom sa telom. Pomažem ljudima da prepoznaju obrasce koji ih zadržavaju, rade na unutrašnjim blokadama i naprave konkretne korake ka životu u kojem ima više prostora za ono što im je zaista važno.</p>
+        <a href="o-meni.html" class="btn-ghost reveal" style="margin-top:12px;">Pročitaj moju priču</a>
       </div>
     </div>
   </div>

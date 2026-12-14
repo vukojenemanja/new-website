@@ -485,10 +485,9 @@ nav.scrolled { background: rgba(26,18,8,0.95); padding: 14px 60px; border-bottom
 .testimonials h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 3.5vw, 48px); font-weight: 300; color: var(--sand); margin-bottom: 16px; }
 .testimonials h2 em { font-style: italic; color: var(--clay); }
 .testimonials > .testimonials-inner > p { font-size: 13px; color: var(--stone); margin-bottom: 56px; letter-spacing: 0.3px; }
-.slideshow-wrap { position: relative; }
-.slideshow-track { display: flex; gap: 20px; overflow: hidden; }
-.slide { flex: 0 0 calc(33.333% - 14px); border-radius: 4px; overflow: hidden; opacity: 0.5; transition: opacity 0.4s; }
-.slide.active { opacity: 1; }
+.slideshow-wrap { position: relative; overflow: hidden; }
+.slideshow-track { display: flex; gap: 20px; transition: transform 0.5s ease; will-change: transform; }
+.slide { flex: 0 0 calc((100% - 40px) / 3); border-radius: 4px; overflow: hidden; }
 .slide img { width: 100%; height: auto; display: block; }
 .slideshow-nav { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 40px; }
 .slide-btn { background: none; border: 1px solid rgba(196,168,130,0.3); color: var(--clay); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, background 0.3s; }
@@ -499,8 +498,7 @@ nav.scrolled { background: rgba(26,18,8,0.95); padding: 14px 60px; border-bottom
 .slideshow-cta { margin-top: 48px; }
 @media (max-width: 768px) {
   .testimonials { padding: 80px 24px; }
-  .slide { flex: 0 0 calc(100% - 0px); opacity: 1; }
-  .slide:not(.active) { display: none; }
+  .slide { flex: 0 0 100%; }
 }
 .testi-featured .testi-text { font-size: 24px; }
 
@@ -1329,13 +1327,14 @@ renderArc();
 
   function goTo(idx) {
     current = (idx + total) % total;
-    slides.forEach((s, i) => s.classList.toggle('active', i >= current * perPage && i < (current + 1) * perPage));
+    const slideW = slides[0].offsetWidth;
+    const gap = 20;
+    track.style.transform = `translateX(-${current * perPage * (slideW + gap)}px)`;
     dots.forEach((d, i) => d.classList.toggle('active', i === current));
   }
 
   document.getElementById('slidePrev').addEventListener('click', () => goTo(current - 1));
   document.getElementById('slideNext').addEventListener('click', () => goTo(current + 1));
-
   setInterval(() => goTo(current + 1), 4000);
 })();
 </script>

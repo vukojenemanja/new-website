@@ -128,6 +128,32 @@ body { font-family: 'DM Sans', sans-serif; background: var(--fog); color: var(--
   height: 4px; border-radius: 2px;
 }
 
+.vol-row {
+  display: flex; align-items: center; gap: 10px; margin-top: 14px;
+}
+.vol-label {
+  font-size: 11px; letter-spacing: 1px; color: rgba(232,221,208,0.5);
+  text-transform: uppercase; width: 52px; flex-shrink: 0;
+}
+.vol-slider {
+  -webkit-appearance: none; appearance: none; flex: 1;
+  height: 4px; border-radius: 2px; outline: none; cursor: pointer;
+  background: rgba(255,255,255,0.12);
+}
+.vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--clay); cursor: pointer;
+}
+.vol-slider::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--clay); cursor: pointer; border: none;
+}
+.vol-pct {
+  font-size: 11px; color: rgba(232,221,208,0.4); width: 32px;
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+
 /* Song library */
 .song-list { display: flex; flex-direction: column; gap: 2px; }
 .song-item {
@@ -283,6 +309,16 @@ body { font-family: 'DM Sans', sans-serif; background: var(--fog); color: var(--
           </div>
           <input type="range" class="progress-slider" id="progress-slider" min="0" max="100" value="0" step="0.1">
         </div>
+        <div class="vol-row">
+          <span class="vol-label">Voice</span>
+          <input type="range" class="vol-slider" id="voice-vol" min="0" max="100" value="80">
+          <span class="vol-pct" id="voice-vol-pct">80%</span>
+        </div>
+        <div class="vol-row">
+          <span class="vol-label">Music</span>
+          <input type="range" class="vol-slider" id="music-vol" min="0" max="100" value="80">
+          <span class="vol-pct" id="music-vol-pct">80%</span>
+        </div>
       </div>
 
       <div class="section-label">Song library</div>
@@ -429,6 +465,17 @@ function initApp() {
   document.getElementById('stop-btn').addEventListener('click', stopSession);
   document.getElementById('repeat-btn').addEventListener('click', toggleRepeat);
   document.getElementById('end-day-btn').addEventListener('click', endOfDay);
+
+  document.getElementById('voice-vol').addEventListener('input', function() {
+    if (voiceGainNode) voiceGainNode.gain.value = this.value / 100;
+    document.getElementById('voice-vol-pct').textContent = this.value + '%';
+  });
+
+  document.getElementById('music-vol').addEventListener('input', function() {
+    currentMusicVolume = this.value / 100;
+    document.getElementById('music-vol-pct').textContent = this.value + '%';
+    set(ref(db, 'live-class/session/musicVolume'), currentMusicVolume);
+  });
   document.getElementById('reset-counts-btn').addEventListener('click', () => {
     if (confirm('Reset all feedback counts to zero?')) { clearCounts(); renderStudents(); }
   });
@@ -450,7 +497,8 @@ function initApp() {
         songUrl: SONGS[currentSongIndex]?.url || '',
         orchestra: SONGS[currentSongIndex]?.orchestra || null,
         startedAt: playStartedAt,
-        pausedAt: pausedAtPosition
+        pausedAt: pausedAtPosition,
+        musicVolume: currentMusicVolume
       });
     }
   });
@@ -533,7 +581,8 @@ function playNow() {
     songUrl: song.url,
     orchestra: song.orchestra || null,
     startedAt: playStartedAt,
-    pausedAt: pausedAtPosition
+    pausedAt: pausedAtPosition,
+    musicVolume: currentMusicVolume
   });
 
   sessionStatus = 'playing';
@@ -616,13 +665,24 @@ const RTC_CONFIG = { iceServers: [
   { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
 ]};
 let teacherStream = null;
+let voiceGainNode = null;
+let voiceAudioCtx = null;
+let currentMusicVolume = 0.8;
 const peerConnections = {};
 const voiceListeners = {}; // { sid: { unsubAnswer, unsubCandidates } }
 
 async function ensureMic() {
   if (teacherStream) return teacherStream;
   try {
-    teacherStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    const rawStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    voiceAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const source = voiceAudioCtx.createMediaStreamSource(rawStream);
+    voiceGainNode = voiceAudioCtx.createGain();
+    voiceGainNode.gain.value = document.getElementById('voice-vol').value / 100;
+    const dest = voiceAudioCtx.createMediaStreamDestination();
+    source.connect(voiceGainNode);
+    voiceGainNode.connect(dest);
+    teacherStream = dest.stream;
     return teacherStream;
   } catch (err) {
     const msg = err.name === 'NotAllowedError'

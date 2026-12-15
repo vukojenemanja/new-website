@@ -523,6 +523,10 @@ function handleSessionUpdate(data) {
     const sessionStartedAt = data.startedAt;
     const sessionPausedAt = data.pausedAt || 0;
 
+    if (data.musicVolume !== undefined) {
+      audio.volume = Math.max(0, Math.min(1, data.musicVolume));
+    }
+
     function seekAndPlay() {
       const elapsed = sessionStartedAt ? (Date.now() - sessionStartedAt) / 1000 : 0;
       const seekTo = Math.max(0, elapsed + sessionPausedAt);

@@ -139,6 +139,32 @@ body {
   font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
   color: rgba(196,168,130,0.5);
 }
+.vol-controls {
+  width: 100%; max-width: 280px; margin-top: 32px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.vol-row {
+  display: flex; align-items: center; gap: 12px;
+}
+.vol-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(232,221,208,0.4); width: 48px; flex-shrink: 0;
+}
+.vol-slider {
+  -webkit-appearance: none; appearance: none; flex: 1;
+  height: 3px; border-radius: 2px; outline: none; cursor: pointer;
+  background: rgba(255,255,255,0.15);
+}
+.vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--clay); cursor: pointer;
+}
+.vol-slider::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--clay); cursor: pointer; border: none;
+}
+
 #raise-hand-btn {
   margin-top: 32px;
   background: none;
@@ -261,6 +287,16 @@ body {
     <div class="orchestra-fact" id="orchestra-fact"></div>
   </div>
   <button id="raise-hand-btn">✋ Raise hand</button>
+  <div class="vol-controls">
+    <div class="vol-row">
+      <span class="vol-label">Voice</span>
+      <input type="range" class="vol-slider" id="voice-vol" min="0" max="100" value="100">
+    </div>
+    <div class="vol-row">
+      <span class="vol-label">Music</span>
+      <input type="range" class="vol-slider" id="music-vol" min="0" max="100" value="100">
+    </div>
+  </div>
 </div>
 
 <!-- 5. Muted by teacher -->
@@ -523,10 +559,6 @@ function handleSessionUpdate(data) {
     const sessionStartedAt = data.startedAt;
     const sessionPausedAt = data.pausedAt || 0;
 
-    if (data.musicVolume !== undefined) {
-      audio.volume = Math.max(0, Math.min(1, data.musicVolume));
-    }
-
     function seekAndPlay() {
       const elapsed = sessionStartedAt ? (Date.now() - sessionStartedAt) / 1000 : 0;
       const seekTo = Math.max(0, elapsed + sessionPausedAt);
@@ -730,6 +762,14 @@ function listenForHandRaised() {
 }
 
 document.getElementById('raise-hand-btn').addEventListener('click', toggleHandRaise);
+
+document.getElementById('voice-vol').addEventListener('input', function() {
+  voiceOutput.volume = this.value / 100;
+});
+
+document.getElementById('music-vol').addEventListener('input', function() {
+  audio.volume = this.value / 100;
+});
 </script>
 </body>
 </html>

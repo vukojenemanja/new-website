@@ -104,6 +104,31 @@ body { font-family: 'DM Sans', sans-serif; background: var(--fog); color: var(--
 .progress-row {
   margin-top: 20px;
 }
+.music-vol-row {
+  display: flex; align-items: center; gap: 10px; margin-top: 14px;
+}
+.music-vol-label {
+  font-size: 11px; letter-spacing: 1px; color: rgba(232,221,208,0.5);
+  text-transform: uppercase; width: 52px; flex-shrink: 0;
+}
+.music-vol-slider {
+  -webkit-appearance: none; appearance: none; flex: 1;
+  height: 4px; border-radius: 2px; outline: none; cursor: pointer;
+  background: rgba(255,255,255,0.12);
+}
+.music-vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--clay); cursor: pointer;
+}
+.music-vol-slider::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--clay); cursor: pointer; border: none;
+}
+.music-vol-pct {
+  font-size: 11px; color: rgba(232,221,208,0.4); width: 32px;
+  text-align: right; font-variant-numeric: tabular-nums;
+}
 .progress-times {
   display: flex; justify-content: space-between;
   font-size: 11px; color: rgba(232,221,208,0.5);
@@ -283,6 +308,11 @@ body { font-family: 'DM Sans', sans-serif; background: var(--fog); color: var(--
           </div>
           <input type="range" class="progress-slider" id="progress-slider" min="0" max="100" value="0" step="0.1">
         </div>
+        <div class="music-vol-row">
+          <span class="music-vol-label">Music</span>
+          <input type="range" class="music-vol-slider" id="music-vol" min="0" max="100" value="80">
+          <span class="music-vol-pct" id="music-vol-pct">80%</span>
+        </div>
       </div>
 
       <div class="section-label">Song library</div>
@@ -398,7 +428,7 @@ let repeatMode = false;
 
 // Hidden audio for duration tracking + ended event
 const teacherAudio = new Audio();
-teacherAudio.muted = true;
+teacherAudio.volume = 0.8;
 teacherAudio.addEventListener('ended', onSongEnded);
 
 function onSongEnded() {
@@ -429,6 +459,11 @@ function initApp() {
   document.getElementById('stop-btn').addEventListener('click', stopSession);
   document.getElementById('repeat-btn').addEventListener('click', toggleRepeat);
   document.getElementById('end-day-btn').addEventListener('click', endOfDay);
+
+  document.getElementById('music-vol').addEventListener('input', function() {
+    teacherAudio.volume = this.value / 100;
+    document.getElementById('music-vol-pct').textContent = this.value + '%';
+  });
   document.getElementById('reset-counts-btn').addEventListener('click', () => {
     if (confirm('Reset all feedback counts to zero?')) { clearCounts(); renderStudents(); }
   });

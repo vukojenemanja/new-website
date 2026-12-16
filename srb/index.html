@@ -2204,6 +2204,7 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 <link rel="alternate" hreflang="de" href="../de/index.html" />
 <link rel="alternate" hreflang="sr" href="../srb/index.html" />
 <link rel="alternate" hreflang="x-default" href="../index.html" />
+<link rel="preload" as="image" href="../assets/images/hero-new-test.jpg" imagesrcset="../assets/images/hero-new-test-mobile.jpg 800w, ../assets/images/hero-new-test.jpg 1667w" imagesizes="(max-width: 768px) 100vw, 50vw">
 </head>
 <body>
 <nav id="nav">
@@ -2247,7 +2248,7 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-image-placeholder">
-    <img src="../assets/images/hero-new-test.jpg" alt="Nemanja Vukoje - iscelitelj i coach" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;">
+    <img src="../assets/images/hero-new-test.jpg" srcset="../assets/images/hero-new-test-mobile.jpg 800w, ../assets/images/hero-new-test.jpg 1667w" sizes="(max-width: 768px) 100vw, 50vw" alt="Nemanja Vukoje - iscelitelj i coach" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;" fetchpriority="high" loading="eager">
   </div>
   <div class="hero-content">
     <div class="hero-label"><!--CMS:hero_label-->Transformacioni Coach · Kreator Inner Shift Metode<!--/CMS--></div>

@@ -1778,12 +1778,18 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 .gp-price-note s { color: rgba(232,221,208,0.4); }
 
 .gp-recog { background: var(--fog); padding: 100px 60px; }
-.gp-recog-inner { max-width: 820px; margin: 0 auto; }
+.gp-recog-inner { max-width: 1000px; margin: 0 auto; }
 .gp-recog h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 48px); font-weight: 300; line-height: 1.2; margin-bottom: 28px; }
 .gp-recog h2 em { font-style: italic; color: var(--accent); }
 .gp-recog-lead { font-size: 16px; line-height: 1.9; color: var(--stone); margin-bottom: 12px; }
 .gp-recog .pain-list { margin: 20px 0 8px; }
 .gp-recog-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3vw, 34px); font-weight: 300; font-style: italic; color: var(--bark); line-height: 1.45; margin: 44px 0 20px; }
+.gp-recog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0 44px; }
+.gp-recog-card { background: rgba(61,46,30,0.04); border-top: 2px solid var(--clay); padding: 36px 32px; }
+.gp-recog-tag { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--clay); margin-bottom: 14px; }
+.gp-recog-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--bark); line-height: 1.25; margin-bottom: 8px; }
+.gp-recog-card .pain-item { font-size: 14px; padding: 16px 0; }
+.gp-recog-card-close { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; color: var(--bark); line-height: 1.5; margin-top: 24px; }
 .gp-recog-close { font-size: 16px; line-height: 1.9; color: var(--stone); max-width: 640px; }
 .gp-number { background: var(--sand); }
 .gp-number-inner { max-width: 1100px; margin: 0 auto; padding: 100px 60px; display: grid; grid-template-columns: 220px 1fr; gap: 72px; align-items: center; }
@@ -1833,6 +1839,8 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 @media (max-width: 900px) {
   .gp-facts { grid-template-columns: 1fr 1fr; gap: 28px 32px; }
   .gp-recog { padding: 70px 24px; }
+  .gp-recog-grid { grid-template-columns: 1fr; }
+  .gp-recog-card { padding: 28px 22px; }
   .gp-number-inner { grid-template-columns: 1fr; gap: 24px; padding: 70px 24px; }
   .gp-big-eleven { font-size: 120px; }
   .gp-proof { padding: 70px 24px; }
@@ -1903,15 +1911,31 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
     <div class="gp-recog-inner">
       <div class="section-label reveal">Možda prepoznaješ</div>
       <h2 class="reveal">Kako ti je prošla<br><em>ova godina?</em></h2>
-      <p class="gp-recog-lead reveal">Za mnoge ljude godina nije prošla onako kako su planirali. Možda se i tebi javlja nešto od ovoga:</p>
-      <ul class="pain-list reveal">
-        <li class="pain-item">Sve se dešavalo prebrzo. Od jedne obaveze do druge, tamo-amo, bez daha između.</li>
-        <li class="pain-item">Težina godine se nakupila u telu i glavi, i još uvek je nosiš sa sobom.</li>
-        <li class="pain-item">Ciljevi koje si postavio/la nisu se ostvarili, a ne znaš tačno zašto.</li>
-        <li class="pain-item">Ponekad si se osećao/la izgubljeno, kao da ideš, a ne znaš kuda.</li>
-      </ul>
-      <p class="gp-recog-quote reveal">Ako ti je ova godina ostavila takav osećaj, moguće je da to ostaviš iza sebe i da stvoriš &bdquo;Svoju godinu za pamćenje&ldquo;.</p>
-      <p class="gp-recog-close reveal">Ova radionica je prilika da svu tu težinu, brzinu i nesigurnost ostaviš iza sebe, pre nego što zakoračiš u godinu koja dolazi.</p>
+      <p class="gp-recog-lead reveal">Svako je ovu godinu proživeo na svoj način. Možda se prepoznaješ u jednoj od ove dve priče.</p>
+      <div class="gp-recog-grid">
+        <div class="gp-recog-card reveal">
+          <div class="gp-recog-tag">Ako je bila teška</div>
+          <h3>Bila je teška i napeta.</h3>
+          <ul class="pain-list">
+            <li class="pain-item">Sve se dešavalo prebrzo. Od jedne obaveze do druge, tamo-amo, bez daha između.</li>
+            <li class="pain-item">Težina godine se nakupila u telu i glavi, i još uvek je nosiš sa sobom.</li>
+            <li class="pain-item">Ciljevi koje si postavio/la nisu se ostvarili, a ne znaš tačno zašto.</li>
+            <li class="pain-item">Ponekad si se osećao/la izgubljeno, kao da ideš, a ne znaš kuda.</li>
+          </ul>
+          <p class="gp-recog-card-close">Ako ti je ova godina ostavila takav osećaj, moguće je da to ostaviš iza sebe i da stvoriš &bdquo;Svoju godinu za pamćenje&ldquo;.</p>
+        </div>
+        <div class="gp-recog-card reveal">
+          <div class="gp-recog-tag">Ako je bila dobra</div>
+          <h3>Bila je dobra i lako mi je išla.</h3>
+          <ul class="pain-list">
+            <li class="pain-item">Mnogo toga ti je išlo od ruke i ostvario/la si ono što si zacrtao/la.</li>
+            <li class="pain-item">Zadovoljan/na si onim što si izgradio/la i osećaš zahvalnost.</li>
+            <li class="pain-item">A ipak negde znaš da ima još i da možeš dalje.</li>
+          </ul>
+          <p class="gp-recog-card-close">Dobra godina može da bude još bolja. Možeš da stvoriš &bdquo;Svoju godinu za pamćenje&ldquo; i da ono što ti već ide podigneš na sledeći nivo.</p>
+        </div>
+      </div>
+      <p class="gp-recog-close reveal">Bez obzira gde se sada nalaziš, ova radionica je prostor da svesno kreiraš godinu koju zaista želiš da živiš.</p>
     </div>
   </section>
 

@@ -1797,6 +1797,21 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 .gp-proof p.gp-proof-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.4vw, 40px); font-weight: 300; font-style: italic; color: var(--sand); line-height: 1.4; margin-bottom: 28px; }
 .gp-proof p { font-size: 15px; line-height: 1.9; color: rgba(232,221,208,0.6); max-width: 560px; margin: 0 auto; }
 
+.gp-faq { background: var(--sand); padding: 100px 60px; }
+.gp-faq-inner { max-width: 780px; margin: 0 auto; }
+.gp-faq h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 42px); font-weight: 300; line-height: 1.2; margin-bottom: 48px; color: var(--bark); }
+.gp-faq h2 em { font-style: italic; color: var(--accent); }
+.faq-item { border-bottom: 1px solid rgba(61,46,30,0.1); }
+.faq-item:first-child { border-top: 1px solid rgba(61,46,30,0.1); }
+.faq-btn { width:100%; background:none; border:none; cursor:pointer; padding:28px 0; display:flex; justify-content:space-between; align-items:center; gap:24px; text-align:left; font-family:inherit; }
+.faq-btn-q { font-size:15px; font-weight:500; color:var(--bark); line-height:1.4; }
+.faq-icon { width:20px; height:20px; flex-shrink:0; position:relative; }
+.faq-icon::before, .faq-icon::after { content:''; position:absolute; background:var(--clay); border-radius:1px; transition:transform 0.3s ease, opacity 0.3s ease; }
+.faq-icon::before { width:12px; height:1.5px; top:50%; left:50%; transform:translate(-50%,-50%); }
+.faq-icon::after { width:1.5px; height:12px; top:50%; left:50%; transform:translate(-50%,-50%); }
+.faq-item.open .faq-icon::after { transform:translate(-50%,-50%) rotate(90deg); opacity:0; }
+.faq-answer { overflow:hidden; max-height:0; transition:max-height 0.4s ease; }
+.faq-answer-inner { padding:0 0 28px 0; font-size:15px; line-height:1.85; color:var(--stone); }
 .gp-cta { background: var(--fog); padding: 100px 60px; }
 .gp-cta-inner { max-width: 700px; margin: 0 auto; text-align: center; }
 .gp-cta h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4.5vw, 54px); font-weight: 300; line-height: 1.15; margin-bottom: 20px; }
@@ -1815,6 +1830,7 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
   .gp-big-eleven { font-size: 120px; }
   .gp-proof { padding: 70px 24px; }
   .gp-cta { padding: 70px 24px; }
+  .gp-faq { padding: 70px 24px; }
 }
 </style>
 <nav id="nav">
@@ -1955,6 +1971,36 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
       <div class="section-label" style="text-align:center;">Više od pet godina</div>
       <p class="gp-proof-quote">Svake godine mi se jave ljudi i kažu koliko je toga od onoga što su zapisali zaista postalo stvarnost.</p>
       <p>Ovu radionicu radim već više od pet godina. Ljudi koji su je radili definisali su svoje ciljeve, odlučili se na korake koje su dugo odlagali i ostvarili mnogo toga što su zapisali.</p>
+    </div>
+  </section>
+
+  <!-- Pitanja i odgovori -->
+  <section class="gp-faq">
+    <div class="gp-faq-inner">
+      <div class="section-label reveal">Pitanja i odgovori</div>
+      <h2 class="reveal">Najčešća pitanja<br><em>pre prijave.</em></h2>
+      <div class="reveal">
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-btn-q">Da li mi treba prethodno iskustvo?</span><span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Ne. Radionica je otvorena za sve nivoe. Ne moraš ništa da znaš unapred, sve radimo zajedno, korak po korak.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-btn-q">Ko može da se prijavi?</span><span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Svako ko želi da kreira godinu koju zaista želi da živi. Radionica je za sve.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-btn-q">Da li se radionica radi uživo?</span><span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Da. Radimo uživo online, 28. decembra u 20:00, i traje 2,5 sata.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-btn-q">Da li dobijam snimak?</span><span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Da. Nakon radionice dobijaš snimak, pa možeš da je pogledaš i kasnije.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-btn-q">Kako da se prijavim?</span><span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Klikni na dugme &bdquo;Želim da učestvujem&ldquo;. Otvoriće se mejl sa već napisanom porukom. Upiši ime, pošalji, a ja ti šaljem sve informacije.</div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2105,6 +2151,20 @@ function closeMobileMenu() {
     items.forEach(function(el) { el.classList.add('visible'); });
   }
 })();
+
+function toggleFaq(btn) {
+  var item = btn.closest('.faq-item');
+  var answer = item.querySelector('.faq-answer');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(el) {
+    el.classList.remove('open');
+    el.querySelector('.faq-answer').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
 </script>
 <script src="../cookie-banner.js"></script>
 </body>

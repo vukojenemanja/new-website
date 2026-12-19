@@ -1783,14 +1783,21 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 .gp-recog h2 em { font-style: italic; color: var(--accent); }
 .gp-recog-lead { font-size: 16px; line-height: 1.9; color: var(--stone); margin-bottom: 12px; }
 .gp-recog .pain-list { margin: 20px 0 8px; }
-.gp-recog-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3vw, 34px); font-weight: 300; font-style: italic; color: var(--bark); line-height: 1.45; margin: 44px 0 20px; }
-.gp-recog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0 44px; }
-.gp-recog-card { background: rgba(61,46,30,0.04); border-top: 2px solid var(--clay); padding: 36px 32px; }
-.gp-recog-tag { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--clay); margin-bottom: 14px; }
-.gp-recog-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--bark); line-height: 1.25; margin-bottom: 8px; }
-.gp-recog-card .pain-item { font-size: 14px; padding: 16px 0; }
-.gp-recog-card-close { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; color: var(--bark); line-height: 1.5; margin-top: 24px; }
-.gp-recog-close { font-size: 16px; line-height: 1.9; color: var(--stone); max-width: 640px; }
+.gp-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0 0; }
+.gp-choice-btn { display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left; cursor: pointer; background: rgba(61,46,30,0.04); border: 1px solid rgba(61,46,30,0.14); border-top: 2px solid var(--clay); padding: 28px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--bark); line-height: 1.3; transition: background 0.3s, color 0.3s, transform 0.2s; }
+.gp-choice-btn:hover { background: rgba(61,46,30,0.08); transform: translateY(-2px); }
+.gp-choice-btn[aria-expanded="true"] { background: var(--bark); color: var(--sand); border-color: var(--bark); border-top-color: var(--clay); }
+.gp-choice-icon { width: 20px; height: 20px; flex-shrink: 0; position: relative; }
+.gp-choice-icon::before, .gp-choice-icon::after { content: ''; position: absolute; background: var(--clay); border-radius: 1px; top: 50%; left: 50%; transform: translate(-50%,-50%); transition: opacity 0.3s, transform 0.3s; }
+.gp-choice-icon::before { width: 12px; height: 1.5px; }
+.gp-choice-icon::after { width: 1.5px; height: 12px; }
+.gp-choice-btn[aria-expanded="true"] .gp-choice-icon::after { opacity: 0; transform: translate(-50%,-50%) rotate(90deg); }
+.gp-panel { margin-top: 28px; padding: 40px 36px; border-left: 2px solid var(--clay); background: rgba(61,46,30,0.04); animation: fadeUp 0.6s ease both; }
+.gp-panel[hidden] { display: none; }
+.gp-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3vw, 34px); font-weight: 400; color: var(--bark); line-height: 1.25; margin-bottom: 12px; }
+.gp-panel .pain-item { font-size: 15px; }
+.gp-panel-close { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 2.6vw, 28px); font-style: italic; color: var(--bark); line-height: 1.5; margin-top: 28px; }
+.gp-panel-sub { font-size: 15px; line-height: 1.9; color: var(--stone); margin-top: 14px; max-width: 620px; }
 .gp-number { background: var(--sand); }
 .gp-number-inner { max-width: 1100px; margin: 0 auto; padding: 100px 60px; display: grid; grid-template-columns: 220px 1fr; gap: 72px; align-items: center; }
 .gp-big-eleven { font-family: 'Cormorant Garamond', serif; font-size: clamp(120px, 16vw, 200px); font-weight: 300; font-style: italic; color: var(--accent); line-height: 0.85; }
@@ -1839,8 +1846,8 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 @media (max-width: 900px) {
   .gp-facts { grid-template-columns: 1fr 1fr; gap: 28px 32px; }
   .gp-recog { padding: 70px 24px; }
-  .gp-recog-grid { grid-template-columns: 1fr; }
-  .gp-recog-card { padding: 28px 22px; }
+  .gp-choice { grid-template-columns: 1fr; }
+  .gp-panel { padding: 28px 22px; }
   .gp-number-inner { grid-template-columns: 1fr; gap: 24px; padding: 70px 24px; }
   .gp-big-eleven { font-size: 120px; }
   .gp-proof { padding: 70px 24px; }
@@ -1911,31 +1918,39 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
     <div class="gp-recog-inner">
       <div class="section-label reveal">Možda prepoznaješ</div>
       <h2 class="reveal">Kako ti je prošla<br><em>ova godina?</em></h2>
-      <p class="gp-recog-lead reveal">Svako je ovu godinu proživeo na svoj način. Možda se prepoznaješ u jednoj od ove dve priče.</p>
-      <div class="gp-recog-grid">
-        <div class="gp-recog-card reveal">
-          <div class="gp-recog-tag">Ako je bila teška</div>
-          <h3>Bila je teška i napeta.</h3>
-          <ul class="pain-list">
-            <li class="pain-item">Sve se dešavalo prebrzo. Od jedne obaveze do druge, tamo-amo, bez daha između.</li>
-            <li class="pain-item">Težina godine se nakupila u telu i glavi, i još uvek je nosiš sa sobom.</li>
-            <li class="pain-item">Ciljevi koje si postavio/la nisu se ostvarili, a ne znaš tačno zašto.</li>
-            <li class="pain-item">Ponekad si se osećao/la izgubljeno, kao da ideš, a ne znaš kuda.</li>
-          </ul>
-          <p class="gp-recog-card-close">Ako ti je ova godina ostavila takav osećaj, moguće je da to ostaviš iza sebe i da stvoriš &bdquo;Svoju godinu za pamćenje&ldquo;.</p>
-        </div>
-        <div class="gp-recog-card reveal">
-          <div class="gp-recog-tag">Ako je bila dobra</div>
-          <h3>Bila je dobra i lako mi je išla.</h3>
-          <ul class="pain-list">
-            <li class="pain-item">Mnogo toga ti je išlo od ruke i ostvario/la si ono što si zacrtao/la.</li>
-            <li class="pain-item">Zadovoljan/na si onim što si izgradio/la i osećaš zahvalnost.</li>
-            <li class="pain-item">A ipak negde znaš da ima još i da možeš dalje.</li>
-          </ul>
-          <p class="gp-recog-card-close">Dobra godina može da bude još bolja. Možeš da stvoriš &bdquo;Svoju godinu za pamćenje&ldquo; i da ono što ti već ide podigneš na sledeći nivo.</p>
-        </div>
+      <p class="gp-recog-lead reveal">Izaberi odgovor koji ti je bliži.</p>
+
+      <div class="gp-choice reveal" role="group" aria-label="Kako ti je prošla ova godina?">
+        <button type="button" class="gp-choice-btn" data-target="gp-panel-a" aria-controls="gp-panel-a" aria-expanded="false">
+          <span>Sve je bilo prebrzo, a ja nisam stigao/la do onoga što želim.</span><span class="gp-choice-icon" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="gp-choice-btn" data-target="gp-panel-b" aria-controls="gp-panel-b" aria-expanded="false">
+          <span>Bila je dobra, a meni je išlo lako.</span><span class="gp-choice-icon" aria-hidden="true"></span>
+        </button>
       </div>
-      <p class="gp-recog-close reveal">Bez obzira gde se sada nalaziš, ova radionica je prostor da svesno kreiraš godinu koju zaista želiš da živiš.</p>
+
+      <div class="gp-panel" id="gp-panel-a" hidden>
+        <h3>Onda znaš kako je to.</h3>
+        <ul class="pain-list">
+          <li class="pain-item">Dani su prolazili jedan za drugim, od obaveze do obaveze, bez daha između.</li>
+          <li class="pain-item">Umor i brige iz cele godine još uvek nosiš sa sobom.</li>
+          <li class="pain-item">Ono što si planirao/la ostalo je na papiru, a ne znaš tačno zašto.</li>
+          <li class="pain-item">Ponekad ne znaš ni kuda ideš, ni šta ti je zaista važno.</li>
+        </ul>
+        <p class="gp-panel-close">Ako ti je ova godina ostavila takav osećaj, moguće je da to ostaviš iza sebe i da stvoriš &bdquo;Svoju godinu za pamćenje&ldquo;.</p>
+        <p class="gp-panel-sub">Ova radionica je prostor da svesno kreiraš godinu koju zaista želiš da živiš.</p>
+      </div>
+
+      <div class="gp-panel" id="gp-panel-b" hidden>
+        <h3>Divno. Onda znaš šta je moguće.</h3>
+        <ul class="pain-list">
+          <li class="pain-item">Mnogo toga ti je išlo od ruke.</li>
+          <li class="pain-item">Ostvario/la si ono što si zacrtao/la i osećaš zadovoljstvo.</li>
+          <li class="pain-item">A ipak negde osećaš da ima još i da možeš dalje.</li>
+        </ul>
+        <p class="gp-panel-close">Dobra godina može da bude još bolja. Možeš da stvoriš &bdquo;Svoju godinu za pamćenje&ldquo; i da ono što ti već ide podigneš na sledeći nivo.</p>
+        <p class="gp-panel-sub">Ova radionica je prostor da svesno kreiraš godinu koju zaista želiš da živiš.</p>
+      </div>
     </div>
   </section>
 
@@ -2184,6 +2199,17 @@ function closeMobileMenu() {
     document.querySelectorAll('[data-price-early]').forEach(function(el) { el.style.display = 'none'; });
     document.querySelectorAll('[data-price-final]').forEach(function(el) { el.style.display = ''; });
   }
+
+  var choiceBtns = document.querySelectorAll('.gp-choice-btn');
+  choiceBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      choiceBtns.forEach(function(b) {
+        var on = (b === btn);
+        b.setAttribute('aria-expanded', on ? 'true' : 'false');
+        document.getElementById(b.getAttribute('data-target')).hidden = !on;
+      });
+    });
+  });
 
   document.body.classList.add('js-loaded');
   var items = document.querySelectorAll('.reveal');

@@ -1800,6 +1800,15 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 .gp-motiv { max-width: 720px; margin: 72px auto 0; text-align: center; }
 .gp-motiv .gp-motiv-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.2vw, 38px); font-weight: 300; font-style: italic; color: var(--sand); line-height: 1.4; margin: 0 0 22px; max-width: none; }
 .gp-motiv .gp-motiv-text { font-size: 15px; line-height: 1.9; color: rgba(232,221,208,0.6); margin: 0 auto; max-width: 560px; }
+.gp-aspects { background: var(--sand); padding: 100px 60px; }
+.gp-aspects-inner { max-width: 1100px; margin: 0 auto; }
+.gp-aspects h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 48px); font-weight: 300; line-height: 1.2; margin-bottom: 24px; color: var(--bark); }
+.gp-aspects h2 em { font-style: italic; color: var(--accent); }
+.gp-aspects-lead { font-size: 16px; line-height: 1.9; color: var(--stone); max-width: 640px; margin: 0; }
+.gp-aspects-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+.gp-aspect { background: var(--fog); border-top: 2px solid var(--clay); padding: 28px 24px; }
+.gp-aspect h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--bark); line-height: 1.2; margin-bottom: 10px; }
+.gp-aspect p { font-size: 14px; line-height: 1.8; color: var(--stone); margin: 0; }
 .gp-number { background: var(--sand); }
 .gp-number-inner { max-width: 1100px; margin: 0 auto; padding: 100px 60px; display: grid; grid-template-columns: 220px 1fr; gap: 72px; align-items: center; }
 .gp-big-eleven { font-family: 'Cormorant Garamond', serif; font-size: clamp(120px, 16vw, 200px); font-weight: 300; font-style: italic; color: var(--accent); line-height: 0.85; }
@@ -1849,6 +1858,8 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
 .gp-fine { max-width: 460px; margin-left: auto; margin-right: auto; line-height: 1.7; font-size: 13px; color: var(--stone); margin-top: 20px; letter-spacing: 0.5px; }
 
 @media (max-width: 900px) {
+  .gp-aspects { padding: 70px 24px; }
+  .gp-aspects-grid { grid-template-columns: 1fr 1fr; }
   .gp-facts { grid-template-columns: 1fr 1fr; gap: 28px 32px; }
   .gp-recog { padding: 70px 24px; }
   .gp-choice { grid-template-columns: 1fr; }
@@ -1861,6 +1872,9 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
   .gp-about { padding: 70px 24px; }
   .gp-about-inner { grid-template-columns: 1fr; gap: 32px; }
   .gp-about-photo { max-width: 260px; }
+}
+@media (max-width: 560px) {
+  .gp-aspects-grid { grid-template-columns: 1fr; }
 }
 </style>
 <nav id="nav">
@@ -1995,6 +2009,33 @@ nav.scrolled .nav-hamburger span { background: var(--bark); }
       </div>
     </div>
   </div>
+
+  <!-- Oblasti života -->
+  <section class="gp-aspects">
+    <div class="gp-aspects-inner">
+      <div class="section-label reveal">Šta sve obuhvata</div>
+      <h2 class="reveal">Nije samo<br><em>lista želja.</em></h2>
+      <p class="gp-aspects-lead reveal">Radionica obuhvata veliki deo našeg bića. Zato radimo na različitim aspektima života, da godina koju kreiraš ne bude bolja samo u jednom njenom delu.</p>
+      <div class="gp-aspects-grid">
+        <div class="gp-aspect reveal">
+          <h3>Poslovni</h3>
+          <p>Posao, karijera, projekti i pravac u kojem želiš da ideš.</p>
+        </div>
+        <div class="gp-aspect reveal">
+          <h3>Ljubavni</h3>
+          <p>Odnos koji imaš ili koji želiš, i ono što u ljubavi želiš drugačije.</p>
+        </div>
+        <div class="gp-aspect reveal">
+          <h3>Emotivni</h3>
+          <p>Kako se osećaš, šta te opterećuje i šta želiš da pustiš.</p>
+        </div>
+        <div class="gp-aspect reveal">
+          <h3>Duhovni</h3>
+          <p>Povezanost sa sobom, unutrašnji mir i ono što ti daje smisao.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Šta dobijaš -->
   <div style="background:var(--fog);padding:100px 60px;">

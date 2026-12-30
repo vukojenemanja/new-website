@@ -1,5 +1,6 @@
 /* Zajednicki header za sve srpske stranice: ista visina, razmaci i sirina dugmeta */
 @media (min-width:901px) {
+  nav .nav-hamburger, nav .mobile-menu-toggle { display:none !important; }
   nav, nav.scrolled { padding:20px 60px; display:flex; justify-content:space-between; align-items:center; }
   nav.scrolled { padding:14px 60px; }
   nav, nav.scrolled { background:rgba(26,18,8,0.95); }
@@ -11,10 +12,11 @@
   }
   nav .nav-links > li > a:hover, nav .nav-links > li > span:hover { color:#C4A882; }
   nav .nav-links > li > a.nav-cta, nav.scrolled .nav-links > li > a.nav-cta {
-    display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:200px; height:34px; padding:0; font-size:11px; font-weight:400; letter-spacing:2px; border:1px solid rgba(196,168,130,0.5); border-radius:1px; color:#C4A882 !important;
+    display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:200px; height:34px; padding:0; font-size:11px !important; font-weight:400; letter-spacing:2px !important; border:1px solid rgba(196,168,130,0.5); border-radius:1px; color:#C4A882 !important;
   }
-  nav .nav-links > li > a.nav-cta:hover { color:#1E1712 !important; }
-  nav .nav-links > li > a.nav-cta-btn, nav.scrolled .nav-links > li > a.nav-cta-btn { color:#1E1712 !important; }
+  /* dugme izgleda isto na svakoj stranici, i na onima koje ga inace boje */
+  nav .nav-links > li > a.nav-cta, nav.scrolled .nav-links > li > a.nav-cta { background:transparent !important; border-color:rgba(196,168,130,0.5) !important; }
+  nav .nav-links > li > a.nav-cta:hover, nav.scrolled .nav-links > li > a.nav-cta:hover { background:#C4A882 !important; border-color:#C4A882 !important; color:#1E1712 !important; }
 
   nav .nav-dropdown { position:relative; }
   nav .nav-dropdown > span { cursor:pointer; padding-bottom:16px; margin-bottom:-16px; display:inline-block; }
@@ -29,5 +31,12 @@
   nav .nav-links { gap:16px; }
   nav .nav-links > li > a, nav .nav-links > li > span,
   nav.scrolled .nav-links > li > a, nav.scrolled .nav-links > li > span { font-size:11px; letter-spacing:.5px; }
-  nav .nav-links > li > a.nav-cta, nav.scrolled .nav-links > li > a.nav-cta { width:150px; letter-spacing:.5px; }
+  nav .nav-links > li > a.nav-cta, nav.scrolled .nav-links > li > a.nav-cta { width:150px; letter-spacing:.5px !important; }
+}
+@media (max-width:900px) {
+  nav, nav.scrolled { display:flex; justify-content:space-between; align-items:center; box-sizing:border-box; height:64px; padding:0 24px; background:rgba(26,18,8,0.95); }
+  nav .nav-logo, nav.scrolled .nav-logo { font:400 22px/1.3 'Cormorant Garamond', serif; letter-spacing:1px; text-transform:none; text-decoration:none; white-space:nowrap; padding:0; margin:0; color:#F5F1EC; }
+  nav .nav-links { display:none; }
+  nav .nav-hamburger, nav .mobile-menu-toggle { display:flex !important; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:40px; height:40px; padding:0; margin:0; background:none; border:0; cursor:pointer; }
+  nav .nav-hamburger span, nav .mobile-menu-toggle span, nav.scrolled .nav-hamburger span { display:block; width:24px; height:1.5px; margin:0; background:#E8DDD0; }
 }

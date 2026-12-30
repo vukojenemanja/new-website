@@ -1056,12 +1056,17 @@ nav.scrolled {
   .notfor { padding: 32px 24px; }
   .smallgroup::before { font-size: 200px; }
 }
+.nav-mobile-menu { display:none; position:fixed; inset:0; background:#0a0805; z-index:9999; flex-direction:column; align-items:center; justify-content:center; }
+.nav-mobile-menu.open { display:flex; }
+.nav-mobile-menu a { font-family:'Cormorant Garamond', serif; font-size:32px; font-weight:300; color:#E8DDD0; text-decoration:none; padding:14px 48px; width:100%; text-align:center; }
+.nav-mobile-menu a.mobile-cta { color:#C4A882; font-style:italic; }
+.nav-mobile-close { position:absolute; top:24px; right:28px; font-size:28px; color:rgba(245,241,236,0.6); background:none; border:0; cursor:pointer; }
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="header.css?v=3">
 <nav id="nav">
   <a href="index.html" class="nav-logo">Nemanja Vukoje</a>
   <ul class="nav-links">
@@ -1086,7 +1091,18 @@ nav.scrolled {
     <li><a href="utisci.html">Utisci</a></li>
     <li><a href="https://book.stripe.com/5kQ5kF5IP0Rjfrhfeo4ow01" class="nav-cta">Rezerviši mesto</a></li>
   </ul>
+  <button class="nav-hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Meni"><span></span><span></span><span></span></button>
 </nav>
+<div class="nav-mobile-menu" id="mobileMenu">
+  <button class="nav-mobile-close" onclick="closeMobileMenu()">×</button>
+  <a href="o-meni.html" onclick="closeMobileMenu()">O meni</a>
+  <a href="akal.html" onclick="closeMobileMenu()">Akal zajednica</a>
+  <a href="akal-clanovi.html" onclick="closeMobileMenu()">Prostor za članove</a>
+  <a href="akal-teme.html" onclick="closeMobileMenu()">Akal paketi</a>
+  <a href="individual.html" onclick="closeMobileMenu()">Individualni rad</a>
+  <a href="utisci.html" onclick="closeMobileMenu()">Utisci</a>
+  <a href="https://book.stripe.com/5kQ5kF5IP0Rjfrhfeo4ow01" class="mobile-cta" onclick="closeMobileMenu()">Rezerviši mesto</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -1421,4 +1437,8 @@ function toggleFaq(btn) {
     answer.style.maxHeight = answer.scrollHeight + 'px';
   }
 }
+</script>
+<script>
+function toggleMobileMenu() { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow = ''; }
 </script>

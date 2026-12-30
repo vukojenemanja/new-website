@@ -94,7 +94,7 @@ ol li, ul.journal li { margin-bottom:12px; }
 
   function render(m) {
     var root = document.getElementById('content');
-    root.appendChild(el('p', m.label, 'label'));
+    root.appendChild(el('p', 'Akal paket', 'label'));
     root.appendChild(el('h1', m.topic));
 
     var list = el('ul', '', 'classes');
@@ -114,11 +114,11 @@ ol li, ul.journal li { margin-bottom:12px; }
       list.appendChild(li);
     });
     root.appendChild(block('Snimci', [list]));
-    root.appendChild(block('Pitanje meseca', [el('p', m.question, 'question')]));
+    root.appendChild(block('Pitanje', [el('p', m.question, 'question')]));
 
     var ol = el('ol');
     m.steps.forEach(function (s) { ol.appendChild(rich('li', s)); });
-    root.appendChild(block('Praksa meseca', [el('h2', m.practiceTitle), rich('p', m.practiceText), ol]));
+    root.appendChild(block('Praksa', [el('h2', m.practiceTitle), rich('p', m.practiceText), ol]));
 
     var journal = el('ul', '', 'journal');
     m.journal.forEach(function (q) { journal.appendChild(rich('li', q)); });

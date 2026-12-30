@@ -167,12 +167,12 @@ nav.scrolled { background: rgba(26,18,8,0.95); padding: 14px 60px; border-bottom
   object-position: center top; display: block;
   position: relative; z-index: 1;
 }
-.story-text h2 {
+.story-text h1 {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(28px, 3vw, 42px);
   font-weight: 300; line-height: 1.15; margin-bottom: 40px;
 }
-.story-text h2 em { font-style: italic; color: var(--accent); display: block; }
+.story-text h1 em { font-style: italic; color: var(--accent); display: block; }
 .story-text p {
   font-size: 15px; line-height: 1.95; color: var(--stone); margin-bottom: 24px;
 }
@@ -239,7 +239,7 @@ footer ul a:hover { color: var(--clay); }
   .hero { padding: 120px 24px 80px; min-height: 80vh; }
   .hero-photo { width: 100%; opacity: 0.25; }
 
-  .story { padding: 80px 24px; }
+  .story { padding: 104px 24px 80px; }
   .story-inner { grid-template-columns: 1fr; gap: 48px; }
   .story-photo-col { position: static; }
   .story-photo::after { display: none; }
@@ -254,6 +254,14 @@ footer ul a:hover { color: var(--clay); }
 <body>
 
 <!-- NAV -->
+<style>
+@media (min-width:901px) and (max-width:1200px) {
+  nav, nav.scrolled { padding-left:24px; padding-right:24px; }
+  nav .nav-links { gap:16px; }
+  nav .nav-links a, nav .nav-links span { font-size:11px; letter-spacing:.5px; white-space:nowrap; }
+  nav .nav-links .nav-cta { padding:8px 12px; }
+}
+</style>
 <nav id="nav">
   <a href="index.html" class="nav-logo">Nemanja Vukoje</a>
   <ul class="nav-links">
@@ -265,6 +273,7 @@ footer ul a:hover { color: var(--clay); }
         <li><a href="akal-clanovi.html">Prostor za članove</a></li>
       </ul>
     </li>
+    <li><a href="akal-teme.html">Akal paketi</a></li>
     <li class="nav-dropdown">
       <span>Individualni rad</span>
       <ul class="dropdown-menu">
@@ -285,26 +294,11 @@ footer ul a:hover { color: var(--clay); }
   <a href="o-meni.html" onclick="closeMobileMenu()" style="color:var(--clay)">O meni</a>
   <a href="akal.html" onclick="closeMobileMenu()">Akal zajednica</a>
   <a href="akal-clanovi.html" onclick="closeMobileMenu()">Prostor za članove</a>
+  <a href="akal-teme.html" onclick="closeMobileMenu()">Akal paketi</a>
   <a href="individual.html" onclick="closeMobileMenu()">Individualni rad</a>
   <a href="utisci.html" onclick="closeMobileMenu()">Utisci</a>
   <a href="mailto:info@vukojenemanja.com?subject=Zakazivanje" class="mobile-cta" onclick="closeMobileMenu()">Zakaži sesiju</a>
 </div>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-photo">
-    <img src="../assets/images/nemanja-photo.jpg" alt="Nemanja Vukoje" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
-  </div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">Transformacioni Coach · Učitelj Kundalini joge</div>
-    <h1>Nisam želeo da biram između uspeha<em>i onoga što me ispunjava.</em></h1>
-    <div class="hero-actions">
-      <a href="#prица" class="btn-primary">Moj put</a>
-      <a href="individual.html" class="btn-ghost">Individualni rad</a>
-    </div>
-  </div>
-</section>
 
 <!-- STORY -->
 <section class="story" id="prica">
@@ -318,7 +312,7 @@ footer ul a:hover { color: var(--clay); }
 
     <div class="story-text">
       <div class="section-label reveal">Moj put</div>
-      <h2 class="reveal">Godinama sam imao osećaj<em>kao da u meni postoje dve različite osobe.</em></h2>
+      <h1 class="reveal">Godinama sam imao osećaj<em>kao da u meni postoje dve različite osobe.</em></h1>
 
       <p class="reveal">Jedna je bila racionalna, poslovno orijentisana, usmerena na sisteme, optimizaciju i unapređenje načina rada. Radio sam u IT-u, pomagao kompanijama da funkcionišu bolje i gradio karijeru koja je, gledano spolja, izgledala veoma uspešno.</p>
 
@@ -353,7 +347,7 @@ footer ul a:hover { color: var(--clay); }
   <h2 class="reveal">Istražujemo zajedno.<em>Javi mi se.</em></h2>
   <p class="reveal">Popričaćemo o tome gde si sada i zajedno pronađemo pravi prvi korak.</p>
   <a href="mailto:info@vukojenemanja.com?subject=Zakazivanje" class="btn-primary reveal">Pošalji poruku</a>
-  <span class="cta-note reveal">Sesije su online · Srpski, Engleski i Nemački</span>
+  <span class="cta-note reveal">Sesije su online</span>
 </section>
 
 <!-- FOOTER -->

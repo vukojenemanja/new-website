@@ -325,21 +325,28 @@ footer h4 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; col
 </head>
 <body>
 
-<style>
-@media (min-width:901px) and (max-width:1200px) {
-  nav, nav.scrolled { padding-left:24px; padding-right:24px; }
-  nav .nav-links { gap:16px; }
-  nav .nav-links a, nav .nav-links span { font-size:11px; letter-spacing:.5px; white-space:nowrap; }
-  nav .nav-links .nav-cta { padding:8px 12px; }
-}
-</style>
+<link rel="stylesheet" href="header.css">
 <nav id="mainNav">
   <a href="index.html" class="nav-logo">Nemanja Vukoje</a>
   <ul class="nav-links">
     <li><a href="o-meni.html">O meni</a></li>
-    <li><a href="akal.html">Akal zajednica</a></li>
+    <li class="nav-dropdown">
+      <span>Akal zajednica</span>
+      <ul class="dropdown-menu">
+        <li><a href="akal.html">O zajednici</a></li>
+        <li><a href="akal-clanovi.html">Prostor za članove</a></li>
+      </ul>
+    </li>
     <li><a href="akal-teme.html">Akal paketi</a></li>
-    <li><a href="individual.html">Individualni rad</a></li>
+    <li class="nav-dropdown">
+      <span>Individualni rad</span>
+      <ul class="dropdown-menu">
+        <li><a href="individual.html">Inner Shift metoda</a></li>
+        <li><a href="aura-tretman.html">Tretman aure</a></li>
+        <li><a href="energetske-veze.html">Energetske veze</a></li>
+        <li><a href="licna-mapa.html">Lična mapa</a></li>
+      </ul>
+    </li>
     <li><a href="utisci.html">Utisci</a></li>
     <li><a href="index.html#booking" class="nav-cta">Kontaktiraj me</a></li>
   </ul>

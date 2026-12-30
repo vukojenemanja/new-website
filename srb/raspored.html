@@ -427,14 +427,7 @@ footer {
 <body>
 
 <!-- NAV -->
-<style>
-@media (min-width:901px) and (max-width:1200px) {
-  nav, nav.scrolled { padding-left:24px; padding-right:24px; }
-  nav .nav-links { gap:16px; }
-  nav .nav-links a, nav .nav-links span { font-size:11px; letter-spacing:.5px; white-space:nowrap; }
-  nav .nav-links .nav-cta { padding:8px 12px; }
-}
-</style>
+<link rel="stylesheet" href="header.css">
 <nav id="nav">
   <a class="nav-logo" href="index.html">Nemanja Vukoje</a>
   <ul class="nav-links">
@@ -447,10 +440,17 @@ footer {
       </ul>
     </li>
     <li><a href="akal-teme.html">Akal paketi</a></li>
-    <li><a href="individual.html">Individualni rad</a></li>
-    <li><a href="licna-mapa.html">Lična mapa</a></li>
+    <li class="nav-dropdown">
+      <span>Individualni rad</span>
+      <ul class="dropdown-menu">
+        <li><a href="individual.html">Inner Shift metoda</a></li>
+        <li><a href="aura-tretman.html">Tretman aure</a></li>
+        <li><a href="energetske-veze.html">Energetske veze</a></li>
+        <li><a href="licna-mapa.html">Lična mapa</a></li>
+      </ul>
+    </li>
     <li><a href="utisci.html">Utisci</a></li>
-    <li><a href="index.html#booking" class="nav-cta">Zakazi sesiju</a></li>
+    <li><a href="index.html#booking" class="nav-cta">Zakaži sesiju</a></li>
   </ul>
   <button class="nav-hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Meni"><span></span><span></span><span></span></button>
 </nav>
@@ -462,7 +462,7 @@ footer {
   <a href="akal-teme.html" onclick="closeMobileMenu()">Akal paketi</a>
   <a href="individual.html" onclick="closeMobileMenu()">Individualni rad</a>
   <a href="utisci.html" onclick="closeMobileMenu()">Utisci</a>
-  <a href="index.html#booking" class="mobile-cta" onclick="closeMobileMenu()">Zakazi sesiju</a>
+  <a href="index.html#booking" class="mobile-cta" onclick="closeMobileMenu()">Zakaži sesiju</a>
 </div>
 
 <!-- HEADER -->
@@ -568,7 +568,7 @@ footer {
       <li><a href="individual.html">Individualni rad</a></li>
     <li><a href="licna-mapa.html">Lična mapa</a></li>
       <li><a href="utisci.html">Utisci</a></li>
-      <li><a href="index.html#booking">Zakazi sesiju</a></li>
+      <li><a href="index.html#booking">Zakaži sesiju</a></li>
       <li><a href="agb.html">Uslovi</a></li>
       <li><a href="datenschutz.html">Privatnost</a></li>
       <li><a href="impressum.html">Impresum</a></li>

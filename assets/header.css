@@ -1,4 +1,4 @@
-/* Zajednicki header za sve srpske stranice: ista visina, razmaci i sirina dugmeta */
+/* Zajednicki header za sve stranice (srb, en, de): ista visina, razmaci i sirina dugmeta */
 @media (min-width:901px) {
   nav .nav-hamburger, nav .mobile-menu-toggle { display:none !important; }
   nav, nav.scrolled { padding:20px 60px; display:flex; justify-content:space-between; align-items:center; }

@@ -124,11 +124,11 @@ nav.scrolled .nav-hamburger span { background: var(--sand); }
 .theme-img { width: 160px; height: 160px; object-fit: cover; display: block; }
 .theme h2, .how h2, .live h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; margin-bottom: 8px; }
 .theme-hook { font-size: 16px; line-height: 1.7; max-width: 58ch; }
-.theme-meta { font-size: 13px; color: #6E6558; margin-top: 8px; }
-.theme summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #8A5D30; }
-.theme details p { font-size: 15px; line-height: 1.8; max-width: 62ch; margin-top: 4px; }
-.theme details .theme-q { font: italic 400 21px/1.4 'Cormorant Garamond', serif; color: #8A5D30; margin: 14px 0; }
-.theme details ul { padding-left: 18px; font-size: 14px; line-height: 1.9; }
+.theme-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 20px; }
+.theme-cols h3 { font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: #8A5D30; margin-bottom: 8px; }
+.theme-cols ul { padding-left: 18px; font-size: 14px; line-height: 1.7; }
+.theme-cols li { margin-bottom: 8px; }
+.theme-meta { font-size: 13px; color: #6E6558; margin-top: 12px; }
 .theme-buy { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .theme-price { font: 400 34px/1 'Cormorant Garamond', serif; white-space: nowrap; }
 .how-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #8A5D30; margin-bottom: 16px; }
@@ -148,6 +148,11 @@ nav.scrolled .nav-hamburger span { background: var(--sand); }
   .themes { padding: 8px 24px 48px; }
   .theme { grid-template-columns: 88px 1fr; gap: 16px; padding: 28px 0; }
   .theme-img { width: 88px; height: 88px; }
+  .theme-cols { grid-template-columns: 1fr; gap: 16px; }
+  .theme-body { display: contents; }
+  .theme-body > * { grid-column: 1 / -1; }
+  .theme-body > h2 { grid-column: 2; align-self: center; margin: 0; }
+  .theme-img { grid-column: 1; }
   .theme-buy { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
   .how ol { grid-template-columns: 1fr; gap: 24px; }
   .buy { flex: 1; max-width: 220px; }
@@ -210,19 +215,18 @@ nav.scrolled .nav-hamburger span { background: var(--sand); }
       <img class="theme-img" src="../assets/images/akal-35ba747072485c73.jpg" alt="" style="object-position:50% 35%" width="160" height="160">
       <div class="theme-body">
         <h2>Otpuštanje starog i priprema za novo</h2>
-        <p class="theme-hook">Za tebe ako nosiš nešto što ti više ne služi i želiš mesta za novo.</p>
-        <p class="theme-meta">4 časa joge · 2 meditacije · praksa i pitanja za pisanje</p>
-        <details>
-          <summary>Šta je u paketu</summary>
-          <p>Kroz časove i meditacije radimo na otpuštanju starog, poverenju u intuiciju i pripremi za ono što dolazi.</p>
-          <p class="theme-q">"Šta sve nosiš sa sobom što ti više ne služi?"</p>
-          <ul>
-            <li>4 časa Kundalini joge (snimci)</li>
-            <li>2 večeri meditacije (snimci)</li>
-            <li>Meditacija ove teme, objašnjena korak po korak</li>
-            <li>Pitanje za razmišljanje i 5 pitanja za pisanje</li>
-          </ul>
-        </details>
+        <p class="theme-hook">Šta ostavljaš iza sebe, a šta nosiš dalje.</p>
+        <div class="theme-cols">
+          <div>
+            <h3>Za koje probleme</h3>
+            <ul><li>Teško puštaš naviku, odnos ili uverenje koje ti više ne služi</li><li>Stalno odlažeš nešto što znaš da treba da završiš</li><li>Osećaš težinu, usamljenost ili da nemaš oslonac u sebi</li></ul>
+          </div>
+          <div>
+            <h3>Šta dobijaš</h3>
+            <ul><li>Jasnije vidiš šta puštaš, a šta zadržavaš</li><li>Meditaciju za osećaj zaštićenosti i mira, koju radiš kod kuće</li><li>5 pitanja koja ti pomažu da nov period počneš bez starog tereta</li></ul>
+          </div>
+        </div>
+        <p class="theme-meta">4 časa Kundalini joge · 2 večeri meditacije · snimci</p>
       </div>
       <div class="theme-buy">
         <p class="theme-price">55 €</p>
@@ -233,19 +237,18 @@ nav.scrolled .nav-hamburger span { background: var(--sand); }
       <img class="theme-img" src="../assets/images/akal-62fadc9f3dfa0bcf.jpg" alt="" style="object-position:50% 30%" width="160" height="160">
       <div class="theme-body">
         <h2>Delovanje prema intuiciji</h2>
-        <p class="theme-hook">Za tebe ako već znaš odgovor, a ipak odlažeš odluku.</p>
-        <p class="theme-meta">4 časa joge · 1 meditacija · praksa i pitanja za pisanje</p>
-        <details>
-          <summary>Šta je u paketu</summary>
-          <p>Učimo da razlikujemo glas intuicije od glasa straha i da napravimo prvi korak ka onome što već osećamo.</p>
-          <p class="theme-q">"Koja odluka čeka da je doneseš, a u sebi već znaš odgovor?"</p>
-          <ul>
-            <li>4 časa Kundalini joge (snimci)</li>
-            <li>1 veče meditacije (snimak)</li>
-            <li>Meditacija ove teme, objašnjena korak po korak</li>
-            <li>Pitanje za razmišljanje i 5 pitanja za pisanje</li>
-          </ul>
-        </details>
+        <p class="theme-hook">Kako da prepoznaš svoj unutrašnji glas i postupiš po njemu.</p>
+        <div class="theme-cols">
+          <div>
+            <h3>Za koje probleme</h3>
+            <ul><li>Predugo vagaš i odlažeš odluke</li><li>Sumnjaš u sebe i tražiš potvrdu od drugih</li><li>Ne razlikuješ strah od intuicije</li></ul>
+          </div>
+          <div>
+            <h3>Šta dobijaš</h3>
+            <ul><li>Učiš da razlikuješ glas straha od glasa intuicije</li><li>Jutarnju meditaciju koju radiš kod kuće, od 7 minuta</li><li>5 pitanja koja te vode do prvog koraka koji odlažeš</li></ul>
+          </div>
+        </div>
+        <p class="theme-meta">4 časa Kundalini joge · 1 veče meditacije · snimci</p>
       </div>
       <div class="theme-buy">
         <p class="theme-price">55 €</p>
